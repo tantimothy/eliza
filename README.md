@@ -1,1 +1,47 @@
-# eliza
+# ELIZA 4 — Offline symbolic conversation laboratory
+
+A from-scratch ELIZA-inspired chatbot, expanded with deterministic natural-language grammar, dialogue memory, explicit symbolic logic and offline reference data. No LLM, embeddings, neural networks, inference service or API keys. This is an experiment, not a therapist or authoritative fact-checker.
+
+## Build and run
+
+Requires Python 3.9+ and, for the tests, Node.js 18+.
+
+```sh
+python3 scripts/download-data.py
+python3 scripts/build-data.py
+python3 scripts/build-offline.py
+node tests/engine.test.cjs
+```
+
+The first command needs Internet access to obtain the upstream lexical data. After building, open **dist/eliza-offline.html** directly in a browser, with or without Internet access. Everything needed for dialogue, grammar, logic, dictionary and pronunciation is contained in that file. Alternatively open dist/index.html with its adjacent assets. No server needed.
+
+## What it can do
+
+- Classic reflection and richer dialogue modes with explicit session memory and traceable rule selection.
+- Rule-based tokenization, morphology, phrase/clause analysis, negation and context tracking.
+- Open English WordNet 2025: 127,311 headwords, 107,519 synsets, 217,532 semantic links; dictionary, thesaurus and bounded sense-specific class inference.
+- CMU Pronouncing Dictionary: 126,052 word keys in this build; ARPAbet, syllable counts, and rhymes (US English).
+- Wikidata CC0 snapshot retrieved 2026-12-18: 205 country records and periodic table facts, with source identifiers. The compact snapshot is committed.
+- Explicit facts, class inheritance, conditional implications, transitive and inverse relations, contradictions, and arithmetic.
+
+Try:
+- Define epistemology.
+- Synonyms for meticulous.
+- Antonyms of abundant.
+- Is a capybara a rodent?
+- Pip is a capybara. / Is Pip an animal?
+- Every human is mortal. / Socrates is a human. / Is Socrates mortal?
+- How many syllables in elephant?
+- Pronounce serendipity.
+- What is the capital of Japan?
+- What is the atomic number of carbon?
+
+The system uses finite rules, bounded lexical traversal, and a limited grammar. Word senses may be ambiguous. Facts can be incomplete, dated, or user assertions rather than verified truths.
+
+## Source and data
+
+- Open English WordNet 2025: https://en-word.net/ — derived from Princeton WordNet, expanded by the Open English Wordnet community. CC BY 4.0 plus original notices. Converted to compact JS, with semantic links indexed.
+- CMU Pronouncing Dictionary: https://github.com/cmusphinx/cmudict — BSD-style notice retained. Converted to compact JS, alternate pronunciations grouped.
+- Wikidata: https://www.wikidata.org/ — CC0. Static subset, not a live query. See dist/data/wikidata.js.
+
+Upstream licenses are in dist/licenses/ and embedded in the stand-alone HTML. The generated large lexical assets and single-file offline build are not checked into this source repository; the commands above reproduce them. The source code itself has no separately selected distribution license.
