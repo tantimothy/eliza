@@ -1,0 +1,20 @@
+{
+  "relations": {
+    "older than": {
+      "inverse": "younger than",
+      "transitive": true
+    },
+    "younger than": {
+      "inverse": "older than",
+      "transitive": true
+    },
+    "before": {
+      "inverse": "after",
+      "transitive": true
+    },
+    "after": {
+      "inverse": "before",
+      "transitive": true
+    }
+  }
+}

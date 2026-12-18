@@ -1,0 +1,479 @@
+{
+  "irregular": {
+    "be": [
+      "am",
+      "is",
+      "are",
+      "was",
+      "were",
+      "been",
+      "being"
+    ],
+    "have": [
+      "has",
+      "had",
+      "having"
+    ],
+    "do": [
+      "does",
+      "did",
+      "done",
+      "doing"
+    ],
+    "go": [
+      "goes",
+      "went",
+      "gone",
+      "going"
+    ],
+    "get": [
+      "gets",
+      "got",
+      "gotten",
+      "getting"
+    ],
+    "make": [
+      "makes",
+      "made",
+      "making"
+    ],
+    "take": [
+      "takes",
+      "took",
+      "taken",
+      "taking"
+    ],
+    "give": [
+      "gives",
+      "gave",
+      "given",
+      "giving"
+    ],
+    "see": [
+      "sees",
+      "saw",
+      "seen",
+      "seeing"
+    ],
+    "say": [
+      "says",
+      "said",
+      "saying"
+    ],
+    "tell": [
+      "tells",
+      "told",
+      "telling"
+    ],
+    "think": [
+      "thinks",
+      "thought",
+      "thinking"
+    ],
+    "feel": [
+      "feels",
+      "felt",
+      "feeling"
+    ],
+    "know": [
+      "knows",
+      "knew",
+      "known",
+      "knowing"
+    ],
+    "understand": [
+      "understands",
+      "understood",
+      "understanding"
+    ],
+    "find": [
+      "finds",
+      "found",
+      "finding"
+    ],
+    "lose": [
+      "loses",
+      "lost",
+      "losing"
+    ],
+    "meet": [
+      "meets",
+      "met",
+      "meeting"
+    ],
+    "leave": [
+      "leaves",
+      "left",
+      "leaving"
+    ],
+    "come": [
+      "comes",
+      "came",
+      "coming"
+    ],
+    "run": [
+      "runs",
+      "ran",
+      "running"
+    ],
+    "sit": [
+      "sits",
+      "sat",
+      "sitting"
+    ],
+    "stand": [
+      "stands",
+      "stood",
+      "standing"
+    ],
+    "sleep": [
+      "sleeps",
+      "slept",
+      "sleeping"
+    ],
+    "eat": [
+      "eats",
+      "ate",
+      "eaten",
+      "eating"
+    ],
+    "drink": [
+      "drinks",
+      "drank",
+      "drunk",
+      "drinking"
+    ],
+    "buy": [
+      "buys",
+      "bought",
+      "buying"
+    ],
+    "sell": [
+      "sells",
+      "sold",
+      "selling"
+    ],
+    "pay": [
+      "pays",
+      "paid",
+      "paying"
+    ],
+    "bring": [
+      "brings",
+      "brought",
+      "bringing"
+    ],
+    "send": [
+      "sends",
+      "sent",
+      "sending"
+    ],
+    "hear": [
+      "hears",
+      "heard",
+      "hearing"
+    ],
+    "read": [
+      "reads",
+      "read",
+      "reading"
+    ],
+    "write": [
+      "writes",
+      "wrote",
+      "written",
+      "writing"
+    ],
+    "draw": [
+      "draws",
+      "drew",
+      "drawn",
+      "drawing"
+    ],
+    "drive": [
+      "drives",
+      "drove",
+      "driven",
+      "driving"
+    ],
+    "fly": [
+      "flies",
+      "flew",
+      "flown",
+      "flying"
+    ],
+    "swim": [
+      "swims",
+      "swam",
+      "swum",
+      "swimming"
+    ],
+    "ride": [
+      "rides",
+      "rode",
+      "ridden",
+      "riding"
+    ],
+    "choose": [
+      "chooses",
+      "chose",
+      "chosen",
+      "choosing"
+    ],
+    "forget": [
+      "forgets",
+      "forgot",
+      "forgotten",
+      "forgetting"
+    ],
+    "grow": [
+      "grows",
+      "grew",
+      "grown",
+      "growing"
+    ],
+    "become": [
+      "becomes",
+      "became",
+      "becoming"
+    ],
+    "begin": [
+      "begins",
+      "began",
+      "begun",
+      "beginning"
+    ],
+    "keep": [
+      "keeps",
+      "kept",
+      "keeping"
+    ],
+    "hold": [
+      "holds",
+      "held",
+      "holding"
+    ],
+    "hurt": [
+      "hurts",
+      "hurt",
+      "hurting"
+    ],
+    "fight": [
+      "fights",
+      "fought",
+      "fighting"
+    ],
+    "win": [
+      "wins",
+      "won",
+      "winning"
+    ],
+    "teach": [
+      "teaches",
+      "taught",
+      "teaching"
+    ],
+    "learn": [
+      "learns",
+      "learned",
+      "learnt",
+      "learning"
+    ],
+    "dream": [
+      "dreams",
+      "dreamed",
+      "dreamt",
+      "dreaming"
+    ],
+    "speak": [
+      "speaks",
+      "spoke",
+      "spoken",
+      "speaking"
+    ],
+    "break": [
+      "breaks",
+      "broke",
+      "broken",
+      "breaking"
+    ],
+    "fall": [
+      "falls",
+      "fell",
+      "fallen",
+      "falling"
+    ],
+    "rise": [
+      "rises",
+      "rose",
+      "risen",
+      "rising"
+    ],
+    "lie": [
+      "lies",
+      "lied",
+      "lying",
+      "lay",
+      "lain"
+    ],
+    "cut": [
+      "cuts",
+      "cut",
+      "cutting"
+    ],
+    "put": [
+      "puts",
+      "put",
+      "putting"
+    ],
+    "set": [
+      "sets",
+      "set",
+      "setting"
+    ],
+    "stop": [
+      "stops",
+      "stopped",
+      "stopping"
+    ],
+    "plan": [
+      "plans",
+      "planned",
+      "planning"
+    ],
+    "try": [
+      "tries",
+      "tried",
+      "trying"
+    ],
+    "worry": [
+      "worries",
+      "worried",
+      "worrying"
+    ],
+    "prefer": [
+      "prefers",
+      "preferred",
+      "preferring"
+    ],
+    "study": [
+      "studies",
+      "studied",
+      "studying"
+    ],
+    "build": [
+      "builds",
+      "built",
+      "building"
+    ],
+    "lead": [
+      "leads",
+      "led",
+      "leading"
+    ],
+    "forgive": [
+      "forgives",
+      "forgave",
+      "forgiven",
+      "forgiving"
+    ],
+    "lend": [
+      "lends",
+      "lent",
+      "lending"
+    ],
+    "withdraw": [
+      "withdraws",
+      "withdrew",
+      "withdrawn",
+      "withdrawing"
+    ],
+    "overcome": [
+      "overcomes",
+      "overcame",
+      "overcoming"
+    ],
+    "bear": [
+      "bears",
+      "bore",
+      "borne",
+      "bearing"
+    ],
+    "catch": [
+      "catches",
+      "caught",
+      "catching"
+    ],
+    "hang": [
+      "hangs",
+      "hung",
+      "hanging"
+    ],
+    "wear": [
+      "wears",
+      "wore",
+      "worn",
+      "wearing"
+    ]
+  },
+  "irregularPlural": {
+    "children": "child",
+    "people": "person",
+    "men": "man",
+    "women": "woman",
+    "teeth": "tooth",
+    "feet": "foot",
+    "mice": "mouse",
+    "geese": "goose",
+    "oxen": "ox",
+    "leaves": "leaf",
+    "wives": "wife",
+    "knives": "knife",
+    "wolves": "wolf",
+    "shelves": "shelf",
+    "fish": "fish",
+    "sheep": "sheep",
+    "deer": "deer"
+  },
+  "contractions": {
+    "i'm": "i am",
+    "i've": "i have",
+    "i'll": "i will",
+    "i'd": "i would",
+    "you're": "you are",
+    "you've": "you have",
+    "you'll": "you will",
+    "you'd": "you would",
+    "he's": "he is",
+    "she's": "she is",
+    "it's": "it is",
+    "that's": "that is",
+    "we're": "we are",
+    "they're": "they are",
+    "we've": "we have",
+    "they've": "they have",
+    "can't": "can not",
+    "cannot": "can not",
+    "won't": "will not",
+    "don't": "do not",
+    "doesn't": "does not",
+    "didn't": "did not",
+    "isn't": "is not",
+    "aren't": "are not",
+    "wasn't": "was not",
+    "weren't": "were not",
+    "haven't": "have not",
+    "hasn't": "has not",
+    "hadn't": "had not",
+    "couldn't": "could not",
+    "wouldn't": "would not",
+    "shouldn't": "should not",
+    "mustn't": "must not",
+    "there's": "there is",
+    "here's": "here is",
+    "what's": "what is",
+    "who's": "who is",
+    "where's": "where is",
+    "let's": "let us"
+  }
+}

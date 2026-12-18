@@ -1,0 +1,694 @@
+{
+  "categories": {
+    "mammal": [
+      "dog",
+      "cat",
+      "wolf",
+      "fox",
+      "horse",
+      "cow",
+      "sheep",
+      "goat",
+      "lion",
+      "tiger",
+      "elephant",
+      "giraffe",
+      "zebra",
+      "mouse",
+      "rat",
+      "rabbit",
+      "bat",
+      "whale",
+      "dolphin",
+      "seal",
+      "bear",
+      "monkey",
+      "ape",
+      "gorilla",
+      "human",
+      "kangaroo",
+      "koala",
+      "otter",
+      "platypus",
+      "pig",
+      "rhinoceros",
+      "hippopotamus",
+      "deer",
+      "squirrel"
+    ],
+    "bird": [
+      "robin",
+      "eagle",
+      "owl",
+      "sparrow",
+      "pigeon",
+      "duck",
+      "goose",
+      "swan",
+      "chicken",
+      "parrot",
+      "penguin",
+      "ostrich",
+      "flamingo",
+      "hawk",
+      "falcon",
+      "raven",
+      "crow"
+    ],
+    "reptile": [
+      "snake",
+      "lizard",
+      "crocodile",
+      "alligator",
+      "turtle",
+      "tortoise",
+      "gecko",
+      "iguana"
+    ],
+    "amphibian": [
+      "frog",
+      "toad",
+      "salamander",
+      "newt"
+    ],
+    "fish": [
+      "shark",
+      "trout",
+      "salmon",
+      "tuna",
+      "goldfish",
+      "carp",
+      "cod",
+      "bass"
+    ],
+    "insect": [
+      "ant",
+      "bee",
+      "wasp",
+      "butterfly",
+      "moth",
+      "beetle",
+      "mosquito",
+      "dragonfly",
+      "grasshopper",
+      "fly"
+    ],
+    "arachnid": [
+      "spider",
+      "scorpion",
+      "tick",
+      "mite"
+    ],
+    "crustacean": [
+      "crab",
+      "lobster",
+      "shrimp",
+      "prawn"
+    ],
+    "mollusk": [
+      "octopus",
+      "squid",
+      "snail",
+      "clam",
+      "oyster",
+      "mussel"
+    ],
+    "animal": [
+      "mammal",
+      "bird",
+      "reptile",
+      "amphibian",
+      "fish",
+      "insect",
+      "arachnid",
+      "crustacean",
+      "mollusk"
+    ],
+    "plant": [
+      "tree",
+      "flower",
+      "grass",
+      "shrub",
+      "fern",
+      "moss",
+      "cactus"
+    ],
+    "tree": [
+      "oak",
+      "pine",
+      "maple",
+      "birch",
+      "willow",
+      "palm",
+      "cedar",
+      "spruce"
+    ],
+    "flower": [
+      "rose",
+      "tulip",
+      "daisy",
+      "lily",
+      "orchid",
+      "sunflower",
+      "lotus"
+    ],
+    "vehicle": [
+      "car",
+      "truck",
+      "lorry",
+      "bus",
+      "van",
+      "bicycle",
+      "motorcycle",
+      "scooter",
+      "train",
+      "tram",
+      "airplane",
+      "aircraft",
+      "helicopter",
+      "rocket",
+      "spaceship",
+      "boat",
+      "ship",
+      "ferry",
+      "canoe",
+      "kayak",
+      "yacht"
+    ],
+    "aircraft": [
+      "airplane",
+      "helicopter",
+      "glider",
+      "jet"
+    ],
+    "boat": [
+      "canoe",
+      "kayak",
+      "yacht",
+      "ferry"
+    ],
+    "instrument": [
+      "guitar",
+      "piano",
+      "violin",
+      "cello",
+      "flute",
+      "trumpet",
+      "clarinet",
+      "saxophone",
+      "drum",
+      "harp",
+      "harmonica",
+      "ukulele"
+    ],
+    "fruit": [
+      "apple",
+      "pear",
+      "banana",
+      "orange",
+      "mango",
+      "pineapple",
+      "peach",
+      "grape",
+      "strawberry",
+      "blueberry",
+      "raspberry",
+      "lemon",
+      "lime",
+      "watermelon"
+    ],
+    "vegetable": [
+      "carrot",
+      "potato",
+      "onion",
+      "broccoli",
+      "lettuce",
+      "spinach",
+      "cucumber",
+      "cabbage",
+      "celery",
+      "cauliflower"
+    ],
+    "food": [
+      "fruit",
+      "vegetable",
+      "bread",
+      "rice",
+      "pasta",
+      "soup",
+      "cheese",
+      "egg",
+      "meat",
+      "salad"
+    ],
+    "material": [
+      "wood",
+      "steel",
+      "iron",
+      "copper",
+      "aluminum",
+      "aluminium",
+      "plastic",
+      "glass",
+      "textile",
+      "leather",
+      "rubber",
+      "ceramic",
+      "paper",
+      "concrete",
+      "brick",
+      "stone",
+      "gold",
+      "silver"
+    ],
+    "metal": [
+      "steel",
+      "iron",
+      "copper",
+      "aluminum",
+      "aluminium",
+      "gold",
+      "silver",
+      "bronze",
+      "brass"
+    ],
+    "tool": [
+      "hammer",
+      "screwdriver",
+      "wrench",
+      "drill",
+      "saw",
+      "scissors",
+      "pliers",
+      "chisel",
+      "spanner"
+    ],
+    "furniture": [
+      "chair",
+      "table",
+      "desk",
+      "sofa",
+      "bed",
+      "shelf",
+      "cupboard",
+      "wardrobe",
+      "bench",
+      "cabinet"
+    ],
+    "shape": [
+      "circle",
+      "triangle",
+      "square",
+      "rectangle",
+      "polygon",
+      "ellipse"
+    ],
+    "polygon": [
+      "triangle",
+      "square",
+      "rectangle",
+      "pentagon",
+      "hexagon",
+      "octagon"
+    ],
+    "rectangle": [
+      "square"
+    ],
+    "sport": [
+      "football",
+      "soccer",
+      "basketball",
+      "badminton",
+      "tennis",
+      "swimming",
+      "cycling",
+      "running",
+      "rugby",
+      "hockey",
+      "volleyball",
+      "cricket",
+      "baseball"
+    ],
+    "game": [
+      "chess",
+      "checkers",
+      "sudoku",
+      "poker",
+      "scrabble"
+    ],
+    "activity": [
+      "sport",
+      "game",
+      "reading",
+      "writing",
+      "painting",
+      "cooking",
+      "gardening",
+      "singing",
+      "dancing",
+      "drawing",
+      "photography"
+    ],
+    "occupation": [
+      "teacher",
+      "engineer",
+      "doctor",
+      "nurse",
+      "artist",
+      "musician",
+      "driver",
+      "carpenter",
+      "chef",
+      "electrician",
+      "programmer",
+      "scientist",
+      "researcher",
+      "pilot"
+    ],
+    "device": [
+      "computer",
+      "smartphone",
+      "phone",
+      "laptop",
+      "tablet",
+      "camera",
+      "television",
+      "radio",
+      "printer"
+    ],
+    "computer": [
+      "laptop",
+      "desktop",
+      "server",
+      "tablet"
+    ],
+    "organ": [
+      "heart",
+      "lung",
+      "liver",
+      "kidney",
+      "brain",
+      "stomach",
+      "skin"
+    ],
+    "body_part": [
+      "organ",
+      "arm",
+      "leg",
+      "hand",
+      "foot",
+      "head",
+      "finger",
+      "toe",
+      "nose",
+      "ear",
+      "eye",
+      "mouth"
+    ],
+    "building": [
+      "house",
+      "school",
+      "hospital",
+      "library",
+      "museum",
+      "office",
+      "factory",
+      "shop",
+      "hotel"
+    ],
+    "dwelling": [
+      "house",
+      "apartment",
+      "flat",
+      "cottage",
+      "bungalow"
+    ],
+    "landform": [
+      "mountain",
+      "hill",
+      "valley",
+      "island",
+      "peninsula",
+      "desert",
+      "canyon",
+      "plateau"
+    ],
+    "waterbody": [
+      "river",
+      "lake",
+      "ocean",
+      "sea",
+      "pond",
+      "stream"
+    ],
+    "celestial_body": [
+      "star",
+      "planet",
+      "moon",
+      "asteroid",
+      "comet"
+    ],
+    "star": [
+      "sun"
+    ],
+    "planet": [
+      "mercury",
+      "venus",
+      "earth",
+      "mars",
+      "jupiter",
+      "saturn",
+      "uranus",
+      "neptune"
+    ],
+    "continent": [
+      "asia",
+      "africa",
+      "europe",
+      "antarctica",
+      "australia"
+    ],
+    "living_thing": [
+      "animal",
+      "plant",
+      "fungus",
+      "bacterium"
+    ],
+    "fungus": [
+      "mushroom",
+      "yeast"
+    ],
+    "artifact": [
+      "vehicle",
+      "device",
+      "tool",
+      "furniture",
+      "instrument",
+      "building"
+    ]
+  },
+  "properties": {
+    "mammal": [
+      "warm-blooded",
+      "vertebrate"
+    ],
+    "bird": [
+      "warm-blooded",
+      "vertebrate"
+    ],
+    "fish": [
+      "vertebrate"
+    ],
+    "reptile": [
+      "vertebrate"
+    ],
+    "amphibian": [
+      "vertebrate"
+    ],
+    "insect": [
+      "invertebrate"
+    ],
+    "arachnid": [
+      "invertebrate"
+    ],
+    "crustacean": [
+      "invertebrate"
+    ],
+    "mollusk": [
+      "invertebrate"
+    ],
+    "triangle": [
+      "three-sided"
+    ],
+    "square": [
+      "four-sided",
+      "equal-sided"
+    ],
+    "rectangle": [
+      "four-sided"
+    ],
+    "circle": [
+      "round"
+    ],
+    "metal": [
+      "material"
+    ],
+    "wood": [
+      "material"
+    ],
+    "penguin": [
+      "flightless"
+    ],
+    "ostrich": [
+      "flightless"
+    ]
+  },
+  "has": [
+    [
+      "bird",
+      "feathers"
+    ],
+    [
+      "mammal",
+      "backbone"
+    ],
+    [
+      "fish",
+      "gills"
+    ],
+    [
+      "insect",
+      "six legs"
+    ],
+    [
+      "arachnid",
+      "eight legs"
+    ],
+    [
+      "bicycle",
+      "two wheels"
+    ],
+    [
+      "triangle",
+      "three sides"
+    ],
+    [
+      "square",
+      "four sides"
+    ],
+    [
+      "rectangle",
+      "four sides"
+    ],
+    [
+      "plant",
+      "cells"
+    ],
+    [
+      "animal",
+      "cells"
+    ]
+  ],
+  "can": [
+    [
+      "fish",
+      "swim"
+    ],
+    [
+      "dolphin",
+      "swim"
+    ],
+    [
+      "whale",
+      "swim"
+    ],
+    [
+      "penguin",
+      "swim"
+    ],
+    [
+      "bat",
+      "fly"
+    ],
+    [
+      "eagle",
+      "fly"
+    ],
+    [
+      "sparrow",
+      "fly"
+    ],
+    [
+      "airplane",
+      "fly"
+    ],
+    [
+      "helicopter",
+      "fly"
+    ],
+    [
+      "bicycle",
+      "roll"
+    ],
+    [
+      "boat",
+      "float"
+    ],
+    [
+      "train",
+      "travel on rails"
+    ]
+  ],
+  "negativeFacts": [
+    [
+      "penguin",
+      "can",
+      "fly"
+    ],
+    [
+      "ostrich",
+      "can",
+      "fly"
+    ],
+    [
+      "dog",
+      "isa",
+      "reptile"
+    ],
+    [
+      "cat",
+      "isa",
+      "reptile"
+    ],
+    [
+      "bird",
+      "isa",
+      "mammal"
+    ],
+    [
+      "mammal",
+      "isa",
+      "bird"
+    ],
+    [
+      "fish",
+      "isa",
+      "mammal"
+    ],
+    [
+      "insect",
+      "isa",
+      "vertebrate"
+    ],
+    [
+      "square",
+      "isa",
+      "circle"
+    ],
+    [
+      "triangle",
+      "isa",
+      "rectangle"
+    ]
+  ]
+}

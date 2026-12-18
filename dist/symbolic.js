@@ -2,6 +2,9 @@
    No learned models, remote services or probabilistic classifiers. */
 (function(root){
 'use strict';
+const R=typeof module!=='undefined'?require('./rules.js'):root.ElizaRules;
+const regex=x=>new RegExp(x.pattern,x.flags);
+
 const legacy=typeof module!=='undefined'?require('./engine.js').Eliza:root.Eliza;
 const clean=s=>s.trim().replace(/[.!?;]+$/,'').trim();
 const norm=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
@@ -9,24 +12,12 @@ const lower=s=>s.toLowerCase();
 const quoted=s=>'“'+clean(s).slice(0,180)+'”';
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
 const unique=a=>[...new Set(a)];
-const emotions={
-sad:'sadness',unhappy:'sadness',down:'sadness',miserable:'sadness',heartbroken:'sadness',upset:'distress',overwhelmed:'stress',stressed:'stress',tense:'stress',anxious:'worry',worried:'worry',nervous:'worry',uneasy:'worry',afraid:'fear',scared:'fear',terrified:'fear',angry:'anger',furious:'anger',annoyed:'anger',irritated:'anger',frustrated:'frustration',resentful:'anger',lonely:'loneliness',isolated:'loneliness',embarrassed:'shame',ashamed:'shame',guilty:'guilt',disappointed:'disappointment',discouraged:'disappointment',hurt:'hurt',happy:'joy',delighted:'joy',glad:'joy',excited:'excitement',proud:'pride',relieved:'relief',grateful:'gratitude',hopeful:'hope',content:'contentment',confused:'uncertainty',uncertain:'uncertainty',unsure:'uncertainty',tired:'fatigue',exhausted:'fatigue',drained:'fatigue',bored:'boredom',jealous:'jealousy',envious:'jealousy',homesick:'longing',calm:'calm',peaceful:'calm'
-};
-const themes={
-work:/\b(work|job|boss|manager|colleagues?|coworkers?|office|career|promotion|deadline|salary|project|client|interview|business)\b/i,
-family:/\b(mother|father|mum|mom|dad|parents?|sister|brother|children|child|son|daughter|family|grandma|grandpa|grandmother|grandfather)\b/i,
-relationships:/\b(friend|friends|partner|husband|wife|boyfriend|girlfriend|marriage|relationship|breakup|divorce|dating)\b/i,
-school:/\b(school|teacher|classmates?|exam|university|college|studies|homework|grades|student|assignment)\b/i,
-health:/\b(health|illness|sick|hospital|doctor|pain|sleep|medicine|medication|diagnosis)\b/i,
-money:/\b(money|debt|rent|bills|savings|pay|financial|budget|cost)\b/i,
-identity:/\b(identity|confidence|self-esteem|worth|purpose|meaning|values|myself)\b/i,
-change:/\b(change|moving|move|new|future|decision|choice|transition|retire|quit)\b/i,
-leisure:/\b(hobby|hobbies|music|movie|film|game|games|sports|reading|art|drawing|travel|holiday|vacation)\b/i
-};
-const roles={mother:'female',mum:'female',mom:'female',father:'male',dad:'male',brother:'male',sister:'female',son:'male',daughter:'female',wife:'female',husband:'male',boyfriend:'male',girlfriend:'female',boss:'unknown',manager:'unknown',teacher:'unknown',friend:'unknown',partner:'unknown',colleague:'unknown',coworker:'unknown',child:'unknown',doctor:'unknown',grandmother:'female',grandfather:'male',grandma:'female',grandpa:'male'};
-const aliases={mum:'mother',mom:'mother',dad:'father',grandma:'grandmother',grandpa:'grandfather',coworker:'colleague',manager:'boss'};
+const emotions=R["emotions"]["symbolicWordCategories"];
+const themes=Object.fromEntries(Object.entries(R.conversation.topicPatterns).map(([k,v])=>[k,regex(v)]));
+const roles=R["conversation"]["personRoles"];
+const aliases=R["conversation"]["roleAliases"];
 const rolePattern=Object.keys(roles).join('|');
-const verbs='criticiz(?:es|ed|ing|e)|criticis(?:es|ed|ing|e)|yell(?:s|ed|ing)?|shout(?:s|ed|ing)?|ignore(?:s|d)?|ignoring|blam(?:es|ed|ing|e)|control(?:s|led|ling)?|pressure(?:s|d)?|pressuring|interrupt(?:s|ed|ing)?|dismiss(?:es|ed|ing)?|support(?:s|ed|ing)?|help(?:s|ed|ing)?|prais(?:es|ed|ing|e)|encourag(?:es|ed|ing|e)|trust(?:s|ed|ing)?|hurt(?:s|ing)?|said|says?|told|tell(?:s)?|ask(?:s|ed|ing)?|remind(?:s|ed|ing)?|complain(?:s|ed|ing)?|argu(?:es|ed|ing|e)|fight(?:s|ing)?|fought|left|leaves?|visit(?:s|ed|ing)?|work(?:s|ed|ing)?|like(?:s|d)?|love(?:s|d)?|hate(?:s|d)?|want(?:s|ed)?|need(?:s|ed)?|think(?:s)?|thought|feel(?:s|ing)?|felt|believe(?:s|d)?|know(?:s)?|knew|is|was|are|were|has|have|had|can|cannot|could|will|would|should|did|do|does';
+const verbs=R["grammar"]["interpersonalVerbPattern"];
 function reflect(s){
  const map={"i am":"you are","i was":"you were","i have":"you have","i had":"you had","i do":"you do","i did":"you did","i can":"you can","i will":"you will","i don't":"you don't","i didn't":"you didn't","i can't":"you can't","i'm":"you're","i've":"you've","i'll":"you'll","i'd":"you'd","you are":"I am","you were":"I was","you're":"I'm","you've":"I've","my":"your","mine":"yours","me":"you","myself":"yourself","your":"my","yours":"mine","yourself":"myself","i":"you","you":"I"};
  return clean(s).replace(new RegExp('\\b('+Object.keys(map).sort((a,b)=>b.length-a.length).join('|')+')\\b','gi'),v=>map[lower(v)]).replace(/^You\b/,'you');
@@ -76,38 +67,10 @@ function factFrom(t){
  if((m=t.match(new RegExp('^[Mm]y ('+rolePattern+') (?:is named|is called|is) ([A-Z][a-z]+(?: [A-Z][a-z]+)?)$')))){const role=aliases[lower(m[1])]||lower(m[1]);return {key:'person:'+role,value:m[2],label:'Your '+role+"'s name",kind:'person'};}
  return null;
 }
-const emotionPrompts={
-sadness:['What feels hardest about that?','When does that sadness seem strongest?','What would you most like to be different?'],
-joy:['What has been making you feel that way?','What part of that brings you the most joy?','Is there something about this moment you want to hold onto?'],
-worry:['What is the main thing you are worried might happen?','What feels most uncertain about it?','Is there a particular situation that brings that feeling up?'],
-anger:['What happened that brought up that anger?','What would you like the other person to understand?','What feels unfair about the situation?'],
-frustration:['What has been getting in your way?','What have you already tried?','Which part is the most frustrating?'],
-stress:['What is putting the most pressure on you right now?','Are there particular moments when that pressure increases?','What seems to be taking up most of your energy?'],
-loneliness:['When do you notice that feeling most?','What kinds of connection do you miss?','What would feeling more connected look like?'],
-fear:['What are you most afraid might happen?','When did you first notice that fear?','What feels uncertain or difficult about it?'],
-pride:['What did you do that you feel proud of?','What did it take to get there?'],
-relief:['What has changed to make you feel relieved?','How is the situation different now?'],
-excitement:['What are you most looking forward to?','What makes this particularly exciting for you?'],
-uncertainty:['Which part feels unclear?','What are the possibilities you are considering?'],
-fatigue:['What has been taking up your energy lately?','When do you tend to notice that most?'],
-disappointment:['What had you hoped would happen instead?','What was most disappointing about it?'],
-guilt:['What do you think you wish you had done differently?','What are you holding yourself responsible for?'],
-shame:['What makes that difficult to talk about?','What would you say to someone else in the same situation?'],
-hope:['What are you hoping will change?','What makes that possibility important to you?']
-};
-const themePrompts={
-work:['What has been happening at work lately?','Which part of your work matters most to you right now?','What would you like to change about your work situation?'],
-family:['What would you like me to understand about your family?','How does that affect the way you relate to your family?'],
-relationships:['What do you value most in that relationship?','What would you like to be different between you?'],
-school:['What aspect of school is on your mind?','What would help you make sense of the situation?'],
-health:['What part of that is most on your mind?','Is this something you have been able to discuss with a qualified professional?'],
-money:['What is the main concern about money?','What would feeling more secure look like?'],
-identity:['What does that say about how you see yourself?','What do you value about yourself?'],
-change:['What feels most uncertain about this change?','What would you like the next chapter to look like?'],
-leisure:['What do you enjoy about that?','How did you become interested in it?']
-};
-const risk=/\b(?:kill myself|end my life|take my own life|want to die|suicid(?:e|al)|hurt myself|self[- ]harm|kill someone|hurt someone|kill them|end it all|don't want to live|no reason to live)\b/i;
-const harmReply="I'm a rule-based program and cannot provide crisis support. If you or someone else may be in immediate danger, please contact local emergency services now. If you can, reach out to a trusted person or qualified professional for real support.";
+const emotionPrompts=R["response-templates"]["symbolicEmotions"];
+const themePrompts=R["response-templates"]["symbolicTopics"];
+const risk=regex(R["conversation"]["safetyPattern"]);
+const harmReply=R["response-templates"]["safetyReply"];
 class SymbolicEliza{
  constructor(mode='reflection',memory={}){this.mode=mode;this.legacy=new legacy('classic');this.turn=0;this.people=Object.fromEntries(Object.entries(memory.people||{}).filter(([k,v])=>k.startsWith('role:')&&v&&typeof v.label==='string'));this.facts=Array.isArray(memory.facts)?memory.facts.filter(f=>f&&typeof f.key==='string'&&typeof f.value==='string'):[];this.glossary=Object.fromEntries(Object.entries(memory.glossary||{}).filter(([k,v])=>typeof v==='string'));this.events=Array.isArray(memory.events)?memory.events.filter(e=>e&&typeof e.text==='string').slice(-40):[];this.topics=Array.isArray(memory.topics)?memory.topics.filter(t=>typeof t==='string').slice(-25):[];this.links=Array.isArray(memory.links)?memory.links.filter(l=>l&&typeof l.from==='string'&&typeof l.to==='string'&&typeof l.kind==='string').slice(-30):[];this.focus=null;this.lastTopic=null;this.lastEmotion=null;this.lastQuestion=null;this.lastFrame=null;this.recent=[];this.trace=null;this.pending=null;this.lastInput='';}
  snapshot(){return {people:this.people,facts:this.facts,glossary:this.glossary,events:this.events,topics:this.topics,links:this.links};}

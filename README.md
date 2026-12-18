@@ -1,4 +1,4 @@
-# ELIZA 4 — Offline symbolic conversation laboratory
+# ELIZA 4.1 — Offline symbolic conversation laboratory
 
 A from-scratch ELIZA-inspired chatbot, expanded with deterministic natural-language grammar, dialogue memory, explicit symbolic logic and offline reference data. No LLM, embeddings, neural networks, inference service or API keys. This is an experiment, not a therapist or authoritative fact-checker.
 
@@ -9,11 +9,22 @@ Requires Python 3.9+ and, for the tests, Node.js 18+.
 ```sh
 python3 scripts/download-data.py
 python3 scripts/build-data.py
+python3 scripts/build-rules.py
 python3 scripts/build-offline.py
 node tests/engine.test.cjs
+node tests/rule-data.test.cjs
 ```
 
 The first command needs Internet access to obtain the upstream lexical data. After building, open **dist/eliza-offline.html** directly in a browser, with or without Internet access. Everything needed for dialogue, grammar, logic, dictionary and pronunciation is contained in that file. Alternatively open dist/index.html with its adjacent assets. No server needed.
+
+## Architecture and editable rules
+
+- [rules/](rules/README.md): canonical human-readable JSON for patterns, vocabulary, morphology, emotions, reasoning relationships, commonsense facts, temporal relations and response templates.
+- [engine/](engine/): canonical JavaScript interpreters and algorithms.
+- [knowledge/](knowledge/README.md): offline reference data provenance and build instructions.
+- dist/: generated browser runtime and self-contained offline HTML. Edit the source and rebuild, rather than editing generated copies.
+
+See [the rule authoring guide](rules/README.md) for examples. A new classic pattern, vocabulary group entry, class membership or inference relationship can be added without changing JavaScript. The generic inference procedures, detailed grammar, safety and dialogue state transitions remain code.
 
 ## What it can do
 

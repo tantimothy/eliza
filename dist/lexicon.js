@@ -3,6 +3,9 @@
    No vectors, models, embedding similarity, or runtime requests. */
 (function(root){
 'use strict';
+const R=typeof module!=='undefined'?require('./rules.js'):root.ElizaRules;
+const regex=x=>new RegExp(x.pattern,x.flags);
+
 if(typeof module!=='undefined'&&!root.ELIZA_WORDNET){require('./data/wordnet.js');require('./data/wikidata.js');require('./data/cmudict.js');}
 const D=root.ELIZA_WORDNET,W=root.ELIZA_WIKIDATA,C=root.ELIZA_CMUDICT;
 const POS={n:'NOUN',v:'VERB',a:'ADJ',s:'ADJ',r:'ADV'},POSLABEL={n:'noun',v:'verb',a:'adjective',s:'adjective',r:'adverb'};
@@ -10,7 +13,7 @@ const normalize=s=>String(s).trim().toLowerCase().replace(/[’‘]/g,"'").repla
 const unique=a=>[...new Set(a)];
 const has=(o,k)=>Object.hasOwn(o,k);
 const relIndex=Object.fromEntries(D.rels.map((k,i)=>[k,String(i)]));
-const areaMap={'noun.feeling':'feeling','noun.act':'action','noun.animal':'animals','noun.artifact':'objects','noun.body':'body','noun.cognition':'cognition','noun.communication':'communication','noun.event':'event','noun.food':'food','noun.group':'group','noun.location':'place','noun.motive':'motivation','noun.object':'objects','noun.person':'people','noun.phenomenon':'nature','noun.plant':'nature','noun.possession':'money','noun.process':'process','noun.quantity':'quantity','noun.relation':'relationship','noun.shape':'shape','noun.state':'state','noun.substance':'material','noun.time':'time','verb.body':'action','verb.change':'change_verb','verb.cognition':'cognition','verb.communication':'communication_verb','verb.competition':'antagonism','verb.consumption':'action','verb.contact':'action','verb.creation':'action','verb.emotion':'feeling_verb','verb.motion':'movement_verb','verb.perception':'cognition','verb.possession':'possession_verb','verb.social':'social_verb','verb.stative':'action','verb.weather':'action'};
+const areaMap=R["lexical-mappings"]["wordnetCategories"];
 function variants(w){
  const res=[w];
  if(has(D.forms,w))res.push(...D.forms[w]);

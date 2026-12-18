@@ -1,0 +1,440 @@
+{
+  "pronounReflections": {
+    "i": "you",
+    "me": "you",
+    "my": "your",
+    "mine": "yours",
+    "myself": "yourself",
+    "you": "I",
+    "your": "my",
+    "yours": "mine",
+    "yourself": "myself",
+    "am": "are",
+    "are": "am",
+    "was": "were",
+    "were": "was",
+    "i'm": "you're",
+    "you're": "I'm",
+    "i've": "you've",
+    "you've": "I've",
+    "i'll": "you'll",
+    "you'll": "I'll",
+    "i'd": "you'd",
+    "you'd": "I'd"
+  },
+  "classicRules": [
+    {
+      "id": "identity",
+      "pattern": "\\b(?:how (?:do|does) you work|how are you programmed|are you (?:real|human|an? ai|a robot)|what are you|who are you|what is eliza)\\b",
+      "flags": "i",
+      "responses": [
+        "I'm a rule-based chatbot. I match patterns in your words, reflect phrases back to you, and remember a few topics during our conversation. I don't have feelings or genuine understanding. What made you curious?",
+        "I'm an experiment in conversation, not a person. What interests you about talking with a computer?"
+      ]
+    },
+    {
+      "id": "bye",
+      "pattern": "^(?:goodbye|bye|see you|quit|exit|good night)[.! ]*$",
+      "flags": "i",
+      "responses": [
+        "Goodbye. Thank you for spending some time here. You're welcome to start another conversation whenever you like."
+      ]
+    },
+    {
+      "id": "hello",
+      "pattern": "^(?:hi|hello|hey|good morning|good evening|good afternoon)[!., ]*$",
+      "flags": "i",
+      "responses": [
+        "Hello. What's on your mind?",
+        "Hello again. Where would you like to begin?"
+      ]
+    },
+    {
+      "id": "thanks",
+      "pattern": "^(?:thank(?:s| you)(?: so much)?|cheers)[.! ]*$",
+      "flags": "i",
+      "responses": [
+        "You're welcome. Is there anything else you'd like to explore?",
+        "Of course. What would you like to talk about next?"
+      ]
+    },
+    {
+      "id": "mind",
+      "pattern": "\\b(?:a lot|so much|too much) on my mind\\b",
+      "flags": "i",
+      "responses": [
+        "What has been occupying your thoughts lately?",
+        "Of everything on your mind, what would you most like to talk about?"
+      ]
+    },
+    {
+      "id": "day",
+      "pattern": "\\bi had (?:an? )?(?:interesting|good|great|bad|hard|difficult|long|strange|busy|rough) day\\b",
+      "flags": "i",
+      "responses": [
+        "What happened today that stood out to you?",
+        "What part of your day is still on your mind?"
+      ]
+    },
+    {
+      "id": "feel",
+      "pattern": "\\bi (?:feel|felt|have been feeling|am feeling|'m feeling)\\s+(.+)",
+      "flags": "i",
+      "responses": [
+        "What has been contributing to feeling {0}?",
+        "When do you notice that feeling most?",
+        "What is it like for you to feel {0}?",
+        "Has feeling {0} changed anything about your day?"
+      ]
+    },
+    {
+      "id": "emotion",
+      "pattern": "\\bi(?: am|'m| was|'ve been)\\s+(?:(?:really|very|so|quite|pretty|a bit|extremely)\\s+)?(sad|upset|unhappy|depressed|worried|anxious|nervous|angry|frustrated|lonely|scared|afraid|stressed|overwhelmed|happy|excited|relieved|proud|confused|bored|tired|exhausted|disappointed|hurt|embarrassed)\\b",
+      "flags": "i",
+      "responses": [
+        "What has left you feeling {0}?",
+        "When did you begin to feel {0}?",
+        "What would you like to be different right now?",
+        "What comes to mind when you think about being {0}?"
+      ]
+    },
+    {
+      "id": "want",
+      "pattern": "\\bi (?:really |just )?(?:want|wish|hope|would like|need|long)\\s+(.+)",
+      "flags": "i",
+      "responses": [
+        "What would it mean to you to have that?",
+        "What makes that important to you?",
+        "What do you think is standing between you and what you want?",
+        "How long have you wanted that?"
+      ]
+    },
+    {
+      "id": "cant",
+      "pattern": "\\bi (?:can(?:not|'t)|couldn't|don't know how to|am unable to)\\s+(.+)",
+      "flags": "i",
+      "responses": [
+        "What makes it difficult to {0}?",
+        "Have there been times when it felt more possible to {0}?",
+        "What is the hardest part of that for you?"
+      ]
+    },
+    {
+      "id": "think",
+      "pattern": "\\bi (?:think|believe|suspect|wonder)\\s+(?:that\\s+)?(.+)",
+      "flags": "i",
+      "responses": [
+        "What leads you to think that {0}?",
+        "What other possibilities have you considered?",
+        "How does that thought affect you?"
+      ]
+    },
+    {
+      "id": "fear",
+      "pattern": "\\bi(?: am|'m) (?:afraid|scared|worried|nervous) (?:that|of|about)\\s+(.+)",
+      "flags": "i",
+      "responses": [
+        "What is it about {0} that concerns you most?",
+        "When did that concern first come up?"
+      ]
+    },
+    {
+      "id": "dont",
+      "pattern": "\\bi (?:don't|do not|didn't|did not)\\s+(.+)",
+      "flags": "i",
+      "responses": [
+        "What is behind that?",
+        "Is that something you've felt for a long time?",
+        "What would you prefer instead?"
+      ]
+    },
+    {
+      "id": "because",
+      "pattern": "\\bbecause\\s+(.+)",
+      "flags": "i",
+      "responses": [
+        "What else might be contributing to that?",
+        "Can you tell me more about {0}?",
+        "Is that the main reason, or is there more to it?"
+      ]
+    },
+    {
+      "id": "remember",
+      "pattern": "\\bi (?:remember|recall|used to)\\s+(.+)",
+      "flags": "i",
+      "responses": [
+        "What stands out about that memory?",
+        "How do you feel about that now?",
+        "What does that memory mean to you today?"
+      ]
+    },
+    {
+      "id": "dream",
+      "pattern": "\\b(?:dream|dreamed|dreamt|nightmare|dreams)\\b",
+      "flags": "i",
+      "responses": [
+        "What part of that dream stood out?",
+        "How did you feel when you woke up?",
+        "What associations do you have with it?"
+      ]
+    },
+    {
+      "id": "family",
+      "pattern": "\\b(my (?:mother|father|mum|mom|dad|parents|brother|sister|son|daughter|child|children|wife|husband|partner|family|friend|friends|boyfriend|girlfriend))\\b",
+      "flags": "i",
+      "responses": [
+        "How would you describe your relationship with {0}?",
+        "What comes to mind when you think about {0}?",
+        "What would you like {0} to understand about you?"
+      ]
+    },
+    {
+      "id": "work",
+      "pattern": "\\b(work|job|boss|manager|colleague|career|school|exam|studies|study)\\b",
+      "flags": "i",
+      "responses": [
+        "What's been happening in that part of your life?",
+        "What is the most important aspect of that for you?",
+        "How do you feel about the situation with {0}?"
+      ]
+    },
+    {
+      "id": "time",
+      "pattern": "\\b(always|never|everyone|nobody|everything|nothing)\\b",
+      "flags": "i",
+      "responses": [
+        "Can you think of an exception to that?",
+        "What makes it seem that way to you?",
+        "Could you describe a particular instance?"
+      ]
+    },
+    {
+      "id": "sorry",
+      "pattern": "\\b(?:sorry|apologi[sz]e)\\b",
+      "flags": "i",
+      "responses": [
+        "There's no need to apologize for sharing your thoughts. What were you about to say?",
+        "What makes you feel the need to apologize?"
+      ]
+    },
+    {
+      "id": "like",
+      "pattern": "\\bi (?:really )?(?:like|love|enjoy|hate|dislike)\\s+(.+)",
+      "flags": "i",
+      "responses": [
+        "What is it about {0} that matters to you?",
+        "How did that feeling develop?",
+        "Tell me more about {0}."
+      ]
+    },
+    {
+      "id": "question",
+      "pattern": "^(?:why|what|how|where|when|who|can|could|should|would|do|does|is|are)\\b.*\\??$",
+      "flags": "i",
+      "responses": [
+        "What do you think?",
+        "What answer would make the most sense to you?",
+        "What makes that question important to you?",
+        "What are you hoping to understand?"
+      ]
+    },
+    {
+      "id": "yes",
+      "pattern": "^(?:yes|yeah|yep|sure|exactly|right|definitely|absolutely)[.! ]*$",
+      "flags": "i",
+      "responses": [
+        "Could you say a little more?",
+        "What part of that feels especially true?",
+        "What comes to mind next?"
+      ]
+    },
+    {
+      "id": "no",
+      "pattern": "^(?:no|nope|not really|not exactly)[.! ]*$",
+      "flags": "i",
+      "responses": [
+        "What feels different from that?",
+        "How would you put it instead?",
+        "All right. Where would you like to go from here?"
+      ]
+    },
+    {
+      "id": "uncertain",
+      "pattern": "^(?:i don't know|not sure|maybe|perhaps|i guess|i dunno)[.! ]*$",
+      "flags": "i",
+      "responses": [
+        "It's fine not to know. What's the first thing that comes to mind?",
+        "What makes it hard to say?",
+        "Would it be easier to start with something more specific?"
+      ]
+    },
+    {
+      "id": "you",
+      "pattern": "\\byou (?:are|'re|seem|sound|make|think|know|don't|can|can't)\\b",
+      "flags": "i",
+      "responses": [
+        "What gives you that impression of me?",
+        "Does talking to a program rather than a person change how you feel about this conversation?",
+        "What would you like me to understand?"
+      ]
+    },
+    {
+      "id": "iam",
+      "pattern": "\\bi(?: am|'m| was)\\s+(.+)",
+      "flags": "i",
+      "responses": [
+        "How do you feel about being {0}?",
+        "What does being {0} mean to you?",
+        "Tell me more about that."
+      ]
+    },
+    {
+      "id": "have",
+      "pattern": "\\bi (?:have|had|'ve got)\\s+(.+)",
+      "flags": "i",
+      "responses": [
+        "Would you like to tell me a little more about that?",
+        "How has that affected you?",
+        "What part of that would you like to explore?"
+      ]
+    },
+    {
+      "id": "my",
+      "pattern": "\\bmy\\s+(.+)",
+      "flags": "i",
+      "responses": [
+        "What comes to mind when you think about {0}?",
+        "How does that affect you?",
+        "Would you like to tell me more about it?"
+      ]
+    },
+    {
+      "id": "i",
+      "pattern": "\\bi\\s+(.+)",
+      "flags": "i",
+      "responses": [
+        "What led you to say that?",
+        "How does it feel to know that you {0}?",
+        "What's the most important part of that for you?"
+      ]
+    }
+  ],
+  "phraseReflections": {
+    "i am": "you are",
+    "you are": "I am",
+    "i was": "you were",
+    "you were": "I was",
+    "i have": "you have",
+    "you have": "I have",
+    "i will": "you will",
+    "you will": "I will",
+    "i can": "you can",
+    "you can": "I can",
+    "i don't": "you don't",
+    "you don't": "I don't",
+    "i didn't": "you didn't",
+    "you didn't": "I didn't"
+  },
+  "topicPatterns": {
+    "work": {
+      "pattern": "\\b(work|job|boss|manager|colleagues?|coworkers?|office|career|promotion|deadline|salary|project|client|interview|business)\\b",
+      "flags": "i"
+    },
+    "family": {
+      "pattern": "\\b(mother|father|mum|mom|dad|parents?|sister|brother|children|child|son|daughter|family|grandma|grandpa|grandmother|grandfather)\\b",
+      "flags": "i"
+    },
+    "relationships": {
+      "pattern": "\\b(friend|friends|partner|husband|wife|boyfriend|girlfriend|marriage|relationship|breakup|divorce|dating)\\b",
+      "flags": "i"
+    },
+    "school": {
+      "pattern": "\\b(school|teacher|classmates?|exam|university|college|studies|homework|grades|student|assignment)\\b",
+      "flags": "i"
+    },
+    "health": {
+      "pattern": "\\b(health|illness|sick|hospital|doctor|pain|sleep|medicine|medication|diagnosis)\\b",
+      "flags": "i"
+    },
+    "money": {
+      "pattern": "\\b(money|debt|rent|bills|savings|pay|financial|budget|cost)\\b",
+      "flags": "i"
+    },
+    "identity": {
+      "pattern": "\\b(identity|confidence|self-esteem|worth|purpose|meaning|values|myself)\\b",
+      "flags": "i"
+    },
+    "change": {
+      "pattern": "\\b(change|moving|move|new|future|decision|choice|transition|retire|quit)\\b",
+      "flags": "i"
+    },
+    "leisure": {
+      "pattern": "\\b(hobby|hobbies|music|movie|film|game|games|sports|reading|art|drawing|travel|holiday|vacation)\\b",
+      "flags": "i"
+    }
+  },
+  "personRoles": {
+    "mother": "female",
+    "mum": "female",
+    "mom": "female",
+    "father": "male",
+    "dad": "male",
+    "brother": "male",
+    "sister": "female",
+    "son": "male",
+    "daughter": "female",
+    "wife": "female",
+    "husband": "male",
+    "boyfriend": "male",
+    "girlfriend": "female",
+    "boss": "unknown",
+    "manager": "unknown",
+    "teacher": "unknown",
+    "friend": "unknown",
+    "partner": "unknown",
+    "colleague": "unknown",
+    "coworker": "unknown",
+    "child": "unknown",
+    "doctor": "unknown",
+    "grandmother": "female",
+    "grandfather": "male",
+    "grandma": "female",
+    "grandpa": "male"
+  },
+  "roleAliases": {
+    "mum": "mother",
+    "mom": "mother",
+    "dad": "father",
+    "grandma": "grandmother",
+    "grandpa": "grandfather",
+    "coworker": "colleague",
+    "manager": "boss"
+  },
+  "safetyPattern": {
+    "pattern": "\\b(?:kill myself|end my life|take my own life|want to die|suicid(?:e|al)|hurt myself|self[- ]harm|kill someone|hurt someone|kill them|end it all|don't want to live|no reason to live)\\b",
+    "flags": "i"
+  },
+  "advancedSafetyPattern": {
+    "pattern": "\\b(?:kill myself|end my life|take my own life|want to die|suicid(?:e|al)|hurt myself|self[- ]harm|kill someone|hurt someone|kill them|end it all|don't want to live|no reason to live)\\b",
+    "flags": "i"
+  },
+  "sensitivePattern": {
+    "pattern": "\\b(?:medication|diagnos(?:is|e)|symptom|treatment|drug|dosage|dose|disease|legal|tax|invest(?:ment|ing)|stock|suicid|weapon|bomb|kill|hurt|abuse|password)\\b",
+    "flags": "i"
+  },
+  "personalPattern": {
+    "pattern": "\\b(?:my|i|me|mine|you|your|our|we|us)\\b",
+    "flags": "i"
+  },
+  "advancedPriorities": {
+    "mixed-emotion": 115,
+    "expanded-emotion": 105,
+    "scoped-negation": 106,
+    "causal-clause": 88,
+    "contrast-clause": 93,
+    "criticism-frame": 98,
+    "modality": 83,
+    "ongoing-event": 84,
+    "unanswered-why": 67
+  }
+}

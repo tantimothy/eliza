@@ -1,0 +1,162 @@
+{
+  "relations": {
+    "larger than": {
+      "inverse": "smaller than",
+      "transitive": true
+    },
+    "smaller than": {
+      "inverse": "larger than",
+      "transitive": true
+    },
+    "bigger than": {
+      "alias": "larger than"
+    },
+    "taller than": {
+      "inverse": "shorter than",
+      "transitive": true
+    },
+    "shorter than": {
+      "inverse": "taller than",
+      "transitive": true
+    },
+    "heavier than": {
+      "inverse": "lighter than",
+      "transitive": true
+    },
+    "lighter than": {
+      "inverse": "heavier than",
+      "transitive": true
+    },
+    "faster than": {
+      "inverse": "slower than",
+      "transitive": true
+    },
+    "slower than": {
+      "inverse": "faster than",
+      "transitive": true
+    },
+    "above": {
+      "inverse": "below",
+      "transitive": true
+    },
+    "below": {
+      "inverse": "above",
+      "transitive": true
+    },
+    "inside": {
+      "inverse": "contains",
+      "transitive": true
+    },
+    "in": {
+      "alias": "inside"
+    },
+    "contains": {
+      "inverse": "inside",
+      "transitive": true
+    },
+    "part of": {
+      "inverse": "has part",
+      "transitive": true
+    },
+    "has part": {
+      "inverse": "part of",
+      "transitive": true
+    },
+    "parent of": {
+      "inverse": "child of"
+    },
+    "child of": {
+      "inverse": "parent of"
+    },
+    "sibling of": {
+      "symmetric": true
+    },
+    "married to": {
+      "symmetric": true
+    },
+    "similar to": {
+      "symmetric": true
+    },
+    "next to": {
+      "symmetric": true
+    },
+    "connected to": {
+      "symmetric": true
+    },
+    "equal to": {
+      "symmetric": true,
+      "transitive": true
+    },
+    "ancestor of": {
+      "inverse": "descendant of",
+      "transitive": true
+    },
+    "descendant of": {
+      "inverse": "ancestor of",
+      "transitive": true
+    }
+  },
+  "relationOrder": [
+    "older than",
+    "younger than",
+    "larger than",
+    "smaller than",
+    "bigger than",
+    "taller than",
+    "shorter than",
+    "heavier than",
+    "lighter than",
+    "faster than",
+    "slower than",
+    "before",
+    "after",
+    "above",
+    "below",
+    "inside",
+    "in",
+    "contains",
+    "part of",
+    "has part",
+    "parent of",
+    "child of",
+    "sibling of",
+    "married to",
+    "similar to",
+    "next to",
+    "connected to",
+    "equal to",
+    "ancestor of",
+    "descendant of"
+  ],
+  "limits": {
+    "maxConditionalPremises": 3,
+    "maxDerivedFacts": 1200,
+    "maxStoredFacts": 250
+  },
+  "inheritablePredicates": [
+    "isa",
+    "property",
+    "has",
+    "can"
+  ],
+  "relationImplications": {
+    "parent of": "ancestor of",
+    "child of": "descendant of"
+  },
+  "asymmetricRelations": [
+    "older than",
+    "younger than",
+    "larger than",
+    "smaller than",
+    "taller than",
+    "shorter than",
+    "heavier than",
+    "lighter than",
+    "faster than",
+    "slower than",
+    "before",
+    "after",
+    "above",
+    "below"
+  ]
+}
