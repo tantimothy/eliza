@@ -9,3 +9,15 @@ The external reference databases are separate from the engine and handwritten ru
 - Wikidata: the committed snapshot in dist/data/wikidata.js.
 
 Use scripts/download-data.py and scripts/build-data.py to rebuild the large assets. Licenses and attribution are in dist/licenses/. These data are loaded locally; there are no runtime network calls.
+
+## Expanded linguistic pack
+
+`python3 scripts/build-linguistic.py --download` verifies SHA-256 pins, indexes VerbNet 3.3 XML (4,569 lexical keys / 594 classes), Berkeley FrameNet 1.7 XML (9,431 lexical keys / 1,221 frames), and extracts 1,922 simple ground subclass/instance statements from SUMO Merge.kif. The compact generated file is dist/data/linguistic.js. VerbNet is attributed to Karin Kipper-Schuler and University of Colorado; see https://uvi.colorado.edu/nlp_applications for its license. FrameNet is attributed to ICSI Berkeley FrameNet project under CC BY 3.0. SUMO source and copyright are IEEE 2004; the original license header is carried in the pack. All are compressed indexes, not complete mirrors.
+
+Optional local imports (obtain the data separately and retain upstream licenses):
+```sh
+python3 scripts/build-linguistic.py --conceptnet /path/assertions.csv.gz
+python3 scripts/build-linguistic.py --wiktionary /path/wiktextract.jsonl.gz
+python3 scripts/build-linguistic.py --opencyc /path/simple-ground.kif --dbpedia /path/triples.nt.gz
+```
+The import filter is deliberately bounded, and imported records are displayed with source identifiers rather than promoted into globally true logical facts. ConceptNet endpoint was not accessible during this build. The original datasets and their licensing obligations are not replaced by the importer. No optional imported data is included in the default distribution. Public-domain Gutenberg texts can be used as local document inputs; no book corpus is bundled.

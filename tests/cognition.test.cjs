@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict'),A=require('../dist/advanced.js'),C=require('../dist/cognition.js'),R=require('../dist/reference.js');
+const e=new A('logic'),ask=(q,pattern)=>assert.match(e.reply(q),pattern,q);
+ask('VerbNet: give',/Recipient/);ask('FrameNet: give',/Giving/);ask('SUMO: Human',/Hominid/);ask('SUMO is Human a Entity',/path exists/);
+assert(R.meta.verbKeys>4500&&R.meta.frames===1221&&R.meta.sumoFacts>1900);
+ask('Plan: cook a meal',/serve meal/);ask('Plan: impossible unknown goal',/No plan/);
+ask('Action: open parcel; requires: parcel; adds: open parcel; removes: parcel',/Stored/);ask('Plan: open parcel given: parcel',/open parcel/);
+ask('Solve: 2x + 3 = 9',/x = 3/);ask('Possible causes of wet ground',/rain; sprinkler/);ask('What happens if rain',/wet ground/);
+ask('Normally can penguin fly',/exception/);ask('Normally can bird fly',/Normally yes/);
+ask('belief: Ada believes rain is likely',/not as established fact/);ask('What does Ada believe?',/rain is likely/);ask('Goal: read a book',/Recorded/);ask('List goals',/read a book/);
+e.reply('Horn fact: parent(ada, ben)');ask('Counterfactual: parent(ben, kai); query: ancestor(ada, kai)',/ancestor ada kai/);ask('Horn query: ancestor(ada, kai)',/Not derivable/);
+ask('Retract horn: parent(ada, ben)',/Retracted/);ask('Horn query: parent(ada, ben)',/Not derivable/);
+ask('Spell: serendipty',/serendipity/);ask('Idiom: piece of cake',/very easy/);ask('Translate: hello to French',/bonjour/);
+ask('Constraints: {"domains":{"a":[1,2],"b":[1,2]},"constraints":[{"a":"a","op":"!=","b":"b"}]}',/"a":1,"b":2/);
+ask('Modal: {"domains":{"x":[1,2]},"constraints":[],"test":{"variable":"x","value":1}}',/Possible, but not necessary/);
+assert.throws(()=>C.solveCSP({a:[1]},[{a:'b',op:'='}]));
+e.cognition.addDoc('notes','The cat is on a rug. A dog sleeps in the yard. The cat is gray.');ask('Ask document: notes; Where is the cat?',/cat is on a rug/);ask('Summarize document: notes',/cat/);
+const copy=new A('logic',e.snapshot());assert.match(copy.reply('What does Ada believe?'),/rain/);copy.deleteMemory();assert.equal(copy.cognition.docs.length,0);
+console.log('PASS: reference datasets, default and abductive reasoning, planning, algebra, modal/CSP, beliefs, goal memory, revision, spelling, documents');

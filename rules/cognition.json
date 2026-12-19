@@ -1,0 +1,27 @@
+{
+ "modalities": ["possible","necessary","impossible"],
+ "defaults": [
+  {"id":"typical flight","class":"bird","property":"fly","exceptions":["penguin","ostrich","emu","kiwi","cassowary"]},
+  {"id":"nocturnal activity","class":"nocturnal animal","property":"active at night","exceptions":[]}
+ ],
+ "causes":[
+  {"cause":"rain","effect":"wet ground"},{"cause":"sprinkler","effect":"wet ground"},
+  {"cause":"power failure","effect":"lights off"},{"cause":"switch off","effect":"lights off"},
+  {"cause":"heating","effect":"higher temperature"},{"cause":"cooling","effect":"lower temperature"}
+ ],
+ "actions":[
+  {"id":"find a recipe","requires":[],"adds":["recipe"],"removes":[]},
+  {"id":"gather ingredients","requires":["recipe"],"adds":["ingredients"],"removes":[]},
+  {"id":"prepare ingredients","requires":["ingredients"],"adds":["prepared ingredients"],"removes":[]},
+  {"id":"cook ingredients","requires":["prepared ingredients"],"adds":["cooked meal"],"removes":[]},
+  {"id":"serve meal","requires":["cooked meal"],"adds":["meal served"],"removes":[]},
+  {"id":"write outline","requires":[],"adds":["outline"],"removes":[]},
+  {"id":"draft document","requires":["outline"],"adds":["draft"],"removes":[]},
+  {"id":"review draft","requires":["draft"],"adds":["reviewed draft"],"removes":[]},
+  {"id":"revise draft","requires":["reviewed draft"],"adds":["finished document"],"removes":[]}
+ ],
+ "goals":{"cook a meal":"meal served","write a document":"finished document"},
+ "limits":{"planningStates":2000,"planningDepth":16,"constraints":10000,"documents":12,"documentChars":200000},
+ "idioms":{"break the ice":"make people feel more comfortable in a social situation","piece of cake":"something very easy","under the weather":"feeling unwell","spill the beans":"reveal a secret","on the same page":"in agreement or sharing an understanding","once in a blue moon":"very rarely","hit the nail on the head":"describe or identify something exactly","a blessing in disguise":"something initially unwelcome that turns out well"},
+ "translations":{"hello":{"es":"hola","fr":"bonjour","id":"halo","de":"hallo"},"thank you":{"es":"gracias","fr":"merci","id":"terima kasih","de":"danke"},"good morning":{"es":"buenos días","fr":"bonjour","id":"selamat pagi","de":"guten Morgen"},"goodbye":{"es":"adiós","fr":"au revoir","id":"selamat tinggal","de":"auf Wiedersehen"},"water":{"es":"agua","fr":"eau","id":"air","de":"Wasser"}}
+}

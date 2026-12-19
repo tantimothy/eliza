@@ -1,4 +1,4 @@
-# ELIZA 4.1 — Offline symbolic conversation laboratory
+# ELIZA 5 — Offline symbolic conversation laboratory
 
 A from-scratch ELIZA-inspired chatbot, expanded with deterministic natural-language grammar, dialogue memory, explicit symbolic logic and offline reference data. No LLM, embeddings, neural networks, inference service or API keys. This is an experiment, not a therapist or authoritative fact-checker.
 
@@ -9,6 +9,7 @@ Requires Python 3.9+ and, for the tests, Node.js 18+.
 ```sh
 python3 scripts/download-data.py
 python3 scripts/build-data.py
+python3 scripts/build-linguistic.py --download
 python3 scripts/build-rules.py
 python3 scripts/build-offline.py
 node tests/engine.test.cjs
@@ -56,3 +57,26 @@ The system uses finite rules, bounded lexical traversal, and a limited grammar. 
 - Wikidata: https://www.wikidata.org/ — CC0. Static subset, not a live query. See dist/data/wikidata.js.
 
 Upstream licenses are in dist/licenses/ and embedded in the stand-alone HTML. The generated large lexical assets and single-file offline build are not checked into this source repository; the commands above reproduce them. The source code itself has no separately selected distribution license.
+
+## ELIZA 5 — symbolic extensions
+
+Build the second reference pack once (approximately 95 MB archive download, compact index ~1 MB):
+```sh
+python3 scripts/build-linguistic.py --download
+python3 scripts/build-rules.py
+python3 scripts/build-offline.py
+node tests/symbolic-extension.test.cjs
+node tests/cognition.test.cjs
+```
+
+- **General rule interpreter:** `Horn fact: parent(ada, ben)`, `Horn rule: knows(?x, ?y) :- parent(?x, ?y)`, `Horn query: ancestor(ada, ?who)`. Finite range-restricted Horn clauses; proofs list premises and rule IDs. No negation-as-failure or arbitrary code execution.
+- **Event frames:** in Logic mode, enter `John gave Mary a book yesterday.` then ask `What did John give Mary?`, `Who gave a book?`, `When did John give?`. Use `Passive: John gave Mary a book yesterday.` for compositional passive realization.
+- **Reference data:** `VerbNet: give`, `FrameNet: give`, `SUMO: Human`, `SUMO is Human a Entity`, `Sense: bank; financial institution money`.
+- **Planning:** `Plan: cook a meal`; user actions via `Action: open parcel; requires: parcel; adds: open parcel; removes: parcel`.
+- **Reasoning:** `Possible causes of wet ground`, `Normally can penguin fly`, `Counterfactual: parent(ben, kai); query: ancestor(ada, kai)`, `Retract horn: parent(ada, ben)`.
+- **Finite constraints:** `Constraints: {"domains":{"a":[1,2],"b":[1,2]},"constraints":[{"a":"a","op":"!=","b":"b"}]}`; modal checks use the same JSON with a test such as `"test":{"variable":"a","value":1}` and command `Modal:`.
+- **Memory:** `Belief: Ada believes rain is likely`, `What does Ada believe?`, `Goal: read a book`, `List goals`. These distinguish assertions, beliefs and intentions.
+- **Language:** `Solve: 2x + 3 = 9`, `Spell: serendipty`, `Idiom: piece of cake`, `Translate: hello to French`. Translation is a small phrase table, not arbitrary translation.
+- **Documents:** upload a .txt/.md in Memory & rules, then `Summarize document: filename.txt` or `Ask document: filename.txt; question`. Exact lexical relevance and extractive summaries, not unrestricted comprehension. A local speech voice can read the last reply if the OS exposes one.
+
+All runtime features are offline. The reference packs are preprocessed with standard Python, not trained models. Rule and knowledge data are transparent; reference relationships are not automatically assumed correct. The semantic grammar is limited to supported event forms, and planning only uses the available action schemas. The optional importers cover simple subsets of ConceptNet TSV, Wiktextract JSONL, OpenCyc KIF and DBpedia N-Triples; these large datasets are not bundled. See knowledge/README.md.

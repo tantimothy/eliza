@@ -4,6 +4,8 @@
 const R=typeof module!=='undefined'?require('./rules.js'):root.ElizaRules;
 const regex=x=>new RegExp(x.pattern,x.flags);
 
+const Cog=typeof module!=='undefined'?require('./cognition.js'):root.ElizaCognition;
+const Ref=typeof module!=='undefined'?require('./reference.js'):root.ElizaReference;
 const DL=typeof module!=='undefined'?require('./datalog.js'):root.ElizaDatalog;
 const Sem=typeof module!=='undefined'?require('./semantics.js'):root.ElizaSemantics;
 const Lex=typeof module!=='undefined'?require('./lexicon.js'):root.ElizaLexicon;
@@ -16,9 +18,9 @@ const domains=R["response-templates"]["advancedTopics"];
 const sensitive=regex(R["conversation"]["sensitivePattern"]);
 const personal=regex(R["conversation"]["personalPattern"]);
 class AdvancedEliza extends Symbolic{
- constructor(mode='reflection',mem={}){super(mode,mem);this.logic=new Logic.LogicEngine(mem.logic);this.lastLogicResult=null;this.languageHistory=[];this.dialogue=[];this.hornFacts=Array.isArray(mem.hornFacts)?mem.hornFacts.slice(-250):[];this.hornRules=Array.isArray(mem.hornRules)?mem.hornRules.slice(-100):[];this.semanticEvents=Array.isArray(mem.semanticEvents)?mem.semanticEvents.slice(-R.semantics.maxEvents):[];}
- snapshot(){return {...super.snapshot(),logic:this.logic.snapshot(),hornFacts:this.hornFacts,hornRules:this.hornRules,semanticEvents:this.semanticEvents};}
- deleteMemory(){super.deleteMemory();this.logic.clear();this.lastLogicResult=null;this.languageHistory=[];this.dialogue=[];this.hornFacts=[];this.hornRules=[];this.semanticEvents=[];}
+ constructor(mode='reflection',mem={}){super(mode,mem);this.logic=new Logic.LogicEngine(mem.logic);this.lastLogicResult=null;this.languageHistory=[];this.dialogue=[];this.hornFacts=Array.isArray(mem.hornFacts)?mem.hornFacts.slice(-250):[];this.hornRules=Array.isArray(mem.hornRules)?mem.hornRules.slice(-100):[];this.semanticEvents=Array.isArray(mem.semanticEvents)?mem.semanticEvents.slice(-R.semantics.maxEvents):[];this.cognition=new Cog.Cognition(mem.cognition);}
+ snapshot(){return {...super.snapshot(),logic:this.logic.snapshot(),hornFacts:this.hornFacts,hornRules:this.hornRules,semanticEvents:this.semanticEvents,cognition:this.cognition.snapshot()};}
+ deleteMemory(){super.deleteMemory();this.logic.clear();this.lastLogicResult=null;this.languageHistory=[];this.dialogue=[];this.hornFacts=[];this.hornRules=[];this.semanticEvents=[];this.cognition.clear();}
  forget(kind,id){if(kind==='logic')this.logic.remove(id);else super.forget(kind,id);}
  reply(raw){
   const t=raw.trim();if(!t)return 'Take your time.';
@@ -29,6 +31,8 @@ class AdvancedEliza extends Symbolic{
   const finish=(rule,response,why,proof=[],extra={})=>{this.turn++;this.trace={turn:this.turn,rule,why,analysis:{text:t,frames:[],topics:language.domains,affects:language.emotions},language,proof,candidates:[],response,...extra};this.recent.push(response);this.recent=this.recent.slice(-12);this.lastInput=t;return response;};
   if(/^(?:why|how)\s+(?:do you know|did you conclude|did you infer|is that true|is that false|does that follow)/i.test(t)&&this.lastLogicResult){const proof=this.lastLogicResult.proof||[];if(proof.length)return finish('proof-explanation',proof.map(p=>p.conclusion+': '+p.steps.join(' → ')).join('\n'),'Replayed the evidence trail from the previous logical answer.',proof);return finish('proof-unknown','There is no proof for my previous answer. My knowledge base did not contain enough information.','The previous result was undetermined.');}
   if(!sensitive.test(t)){
+   const ref=Ref.command(t);if(ref)return finish('reference-knowledge',ref.text,'Offline linguistic or ontology index.',ref.proof);
+   const cog=this.cognition.command(t,{logic:this.logic,lex:Lex,hornFacts:this.hornFacts,hornRules:this.hornRules});if(cog)return finish(cog.rule,cog.text,'Explicit bounded symbolic algorithm or local rule table.',cog.proof);
    try{
     let m;
     if((m=t.match(/^horn (fact|rule|query):\s*(.+)$/i))){

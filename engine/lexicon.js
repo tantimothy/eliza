@@ -76,7 +76,9 @@ function pronunciation(raw){
  for(const [w,ps] of Object.entries(C.words)){if(w!==word&&ps.some(x=>ends.has(ending(x))))matches.push(w);if(matches.length===28)break;}
  return{text:matches.length?'Rhymes for “'+word+'” (US pronunciation): '+matches.join(', ')+'.':'No matching rhymes found.',proof};
 }
+function sense(raw,context){const senses=lookup(raw);if(!senses.length)return null;const stop=new Set('a the and of to in is are for with by or on'.split(' ')),words=s=>new Set((s.toLowerCase().match(/[a-z]+/g)||[]).filter(x=>!stop.has(x)&&x.length>2)),ctx=words(context);const scored=senses.map(s=>({s,score:[...words([...s.definitions,...s.synonyms].join(' '))].filter(w=>ctx.has(w)).length})).sort((a,b)=>b.score-a.score);const top=scored[0];return {text:top.score>0?'Best lexical overlap (tentative): '+top.s.definitions.join('; ')+(scored[1]?.score===top.score?' Other senses tie.':''):'No contextual overlap; the word remains ambiguous.',proof:[{conclusion:'Rule-based gloss overlap',steps:scored.slice(0,5).map(x=>x.s.definitions.join('; ')+' ['+x.score+' overlaps]')}]};}
 function command(raw){const t=raw.trim().replace(/[?!]+$/,'').trim();let m;
+ if((m=t.match(/^sense:\s*(.+?)\s*;\s*(.+)$/i)))return sense(m[1],m[2]);
  if((m=t.match(/^(?:define|dictionary:?|meaning of|what does)\s+(.+?)(?:\s+mean)?[.]?$/i)))return gloss(m[1]);
  if((m=t.match(/^(?:synonyms? (?:for|of)|thesaurus:?)\s+(.+)$/i)))return thesaurus(m[1],'synonyms');
  if((m=t.match(/^(?:antonyms? (?:for|of)|opposite(?:s)? of)\s+(.+)$/i)))return thesaurus(m[1],'antonyms');

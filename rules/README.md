@@ -49,3 +49,8 @@ The offline HTML build requires the local knowledge assets (see ../knowledge/REA
 ## Deliberate boundary
 
 JSON contains the editable data and selected policies. General algorithms, arithmetic, detailed syntactic matching, logical statement parsing, safety handling and dialogue state transitions remain in engine/*.js. This is not a universal rule-language interpreter; new inference primitives still require engine changes. The original safety behaviour is retained.
+
+## Additional rule sets
+- [inference.json](inference.json) — safe, finite Horn clauses and inference limits. Variables start with '?'.
+- [semantics.json](semantics.json) — semantic frames, inflected verbs, role grammar and event limits.
+- [cognition.json](cognition.json) — defaults and exceptions, causal hypotheses, planning action schemas, idioms and phrase translation.
