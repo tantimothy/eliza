@@ -1,0 +1,18 @@
+{
+ "frames": {
+  "give":{"forms":["give","gives","gave","given"],"roles":["agent","recipient","theme"],"past":"gave","participle":"given"},
+  "send":{"forms":["send","sends","sent"],"roles":["agent","recipient","theme"],"past":"sent","participle":"sent"},
+  "lend":{"forms":["lend","lends","lent"],"roles":["agent","recipient","theme"],"past":"lent","participle":"lent"},
+  "show":{"forms":["show","shows","showed","shown"],"roles":["agent","recipient","theme"],"past":"showed","participle":"shown"},
+  "tell":{"forms":["tell","tells","told"],"roles":["agent","recipient","theme"],"past":"told","participle":"told"},
+  "buy":{"forms":["buy","buys","bought"],"roles":["agent","theme"],"past":"bought","participle":"bought"},
+  "visit":{"forms":["visit","visits","visited"],"roles":["agent","theme"],"past":"visited","participle":"visited"},
+  "read":{"forms":["read","reads"],"roles":["agent","theme"],"past":"read","participle":"read"},
+  "write":{"forms":["write","writes","wrote","written"],"roles":["agent","theme"],"past":"wrote","participle":"written"},
+  "eat":{"forms":["eat","eats","ate","eaten"],"roles":["agent","theme"],"past":"ate","participle":"eaten"},
+  "find":{"forms":["find","finds","found"],"roles":["agent","theme"],"past":"found","participle":"found"},
+  "make":{"forms":["make","makes","made"],"roles":["agent","theme"],"past":"made","participle":"made"}
+ },
+ "timePattern":"\\b(yesterday|today|tomorrow|last (?:night|week|month|year|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)|on \\d{4}-\\d{2}-\\d{2}|at \\d{1,2}:\\d{2})$",
+ "maxEvents":100
+}

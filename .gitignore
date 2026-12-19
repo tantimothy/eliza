@@ -1,4 +1,5 @@
 .data-cache/
 dist/data/wordnet.js
 dist/data/cmudict.js
+dist/data/linguistic.js
 dist/eliza-offline.html

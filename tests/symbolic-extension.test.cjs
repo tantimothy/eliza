@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'), A=require('../dist/advanced.js'), D=require('../dist/datalog.js'), S=require('../dist/semantics.js');
+const e=new A('logic');
+for(const q of ['horn fact: parent(ada, ben)','horn fact: parent(ben, kai)'])assert.match(e.reply(q),/Recorded/);
+assert.match(e.reply('horn query: ancestor(ada, ?who)'),/ancestor\(ada, kai\)/);
+assert(e.trace.proof.some(p=>p.steps.some(s=>s.includes('ancestor transitivity'))));
+assert.match(e.reply('horn rule: likes(?x, ?y) :- knows(?x, ?y) & kind(?y)'),/Recorded/);
+assert.match(e.reply('horn rule: foo(?x) :- bar(?y)'),/unbound/);
+assert.match(e.reply('John gave Mary a book yesterday.'),/Recorded the event/);
+assert.match(e.reply('What did John give Mary?'),/a book/);
+assert.match(e.reply('When did John give?'),/yesterday/);
+assert.match(e.reply('Who gave a book?'),/John/);
+assert.match(e.reply('What did Mary receive from John?'),/a book/);
+assert.match(e.reply('Passive: John gave Mary a book yesterday.'),/A book was given to Mary by John yesterday/);
+const e2=new A('logic',JSON.parse(JSON.stringify(e.snapshot())));assert.match(e2.reply('horn query: ancestor(ada, kai)'),/ancestor/);assert.match(e2.reply('What did John give Mary?'),/book/);e2.deleteMemory();assert.match(e2.reply('horn query: ancestor(ada, kai)'),/Not derivable/);
+const d=new D.Datalog([],[],{facts:2});assert.throws(()=>d.add(['p','?x']));assert.throws(()=>d.rule({head:['p','?x'],body:[['q','?y']]}));
+assert.equal(S.parse('John may give Mary a book.'),null);
+console.log('PASS: generic Horn rules, unification, proofs, event role queries, generation and memory');

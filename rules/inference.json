@@ -1,0 +1,13 @@
+{
+  "limits": {"facts": 3000, "rounds": 32, "joins": 100000},
+  "rules": [
+    {"id":"class inheritance","head":["isa","?x","?z"],"body":[["isa","?x","?y"],["isa","?y","?z"]]},
+    {"id":"ancestor base","head":["ancestor","?x","?y"],"body":[["parent","?x","?y"]]},
+    {"id":"ancestor transitivity","head":["ancestor","?x","?z"],"body":[["parent","?x","?y"],["ancestor","?y","?z"]]},
+    {"id":"containment","head":["inside","?x","?z"],"body":[["inside","?x","?y"],["inside","?y","?z"]]},
+    {"id":"temporal transitivity","head":["before","?x","?z"],"body":[["before","?x","?y"],["before","?y","?z"]]},
+    {"id":"inverse temporal","head":["after","?y","?x"],"body":[["before","?x","?y"]]},
+    {"id":"inverse containment","head":["contains","?y","?x"],"body":[["inside","?x","?y"]]},
+    {"id":"symmetric connection","head":["connected","?y","?x"],"body":[["connected","?x","?y"]]}
+  ]
+}

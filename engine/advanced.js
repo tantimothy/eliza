@@ -4,6 +4,8 @@
 const R=typeof module!=='undefined'?require('./rules.js'):root.ElizaRules;
 const regex=x=>new RegExp(x.pattern,x.flags);
 
+const DL=typeof module!=='undefined'?require('./datalog.js'):root.ElizaDatalog;
+const Sem=typeof module!=='undefined'?require('./semantics.js'):root.ElizaSemantics;
 const Lex=typeof module!=='undefined'?require('./lexicon.js'):root.ElizaLexicon;
 const Lang=typeof module!=='undefined'?require('./language.js'):root.ElizaLanguage;
 const Logic=typeof module!=='undefined'?require('./logic.js'):root.ElizaLogic;
@@ -14,9 +16,9 @@ const domains=R["response-templates"]["advancedTopics"];
 const sensitive=regex(R["conversation"]["sensitivePattern"]);
 const personal=regex(R["conversation"]["personalPattern"]);
 class AdvancedEliza extends Symbolic{
- constructor(mode='reflection',mem={}){super(mode,mem);this.logic=new Logic.LogicEngine(mem.logic);this.lastLogicResult=null;this.languageHistory=[];this.dialogue=[];}
- snapshot(){return {...super.snapshot(),logic:this.logic.snapshot()};}
- deleteMemory(){super.deleteMemory();this.logic.clear();this.lastLogicResult=null;this.languageHistory=[];this.dialogue=[];}
+ constructor(mode='reflection',mem={}){super(mode,mem);this.logic=new Logic.LogicEngine(mem.logic);this.lastLogicResult=null;this.languageHistory=[];this.dialogue=[];this.hornFacts=Array.isArray(mem.hornFacts)?mem.hornFacts.slice(-250):[];this.hornRules=Array.isArray(mem.hornRules)?mem.hornRules.slice(-100):[];this.semanticEvents=Array.isArray(mem.semanticEvents)?mem.semanticEvents.slice(-R.semantics.maxEvents):[];}
+ snapshot(){return {...super.snapshot(),logic:this.logic.snapshot(),hornFacts:this.hornFacts,hornRules:this.hornRules,semanticEvents:this.semanticEvents};}
+ deleteMemory(){super.deleteMemory();this.logic.clear();this.lastLogicResult=null;this.languageHistory=[];this.dialogue=[];this.hornFacts=[];this.hornRules=[];this.semanticEvents=[];}
  forget(kind,id){if(kind==='logic')this.logic.remove(id);else super.forget(kind,id);}
  reply(raw){
   const t=raw.trim();if(!t)return 'Take your time.';
@@ -26,6 +28,23 @@ class AdvancedEliza extends Symbolic{
   const logicMode=this.mode==='logic';
   const finish=(rule,response,why,proof=[],extra={})=>{this.turn++;this.trace={turn:this.turn,rule,why,analysis:{text:t,frames:[],topics:language.domains,affects:language.emotions},language,proof,candidates:[],response,...extra};this.recent.push(response);this.recent=this.recent.slice(-12);this.lastInput=t;return response;};
   if(/^(?:why|how)\s+(?:do you know|did you conclude|did you infer|is that true|is that false|does that follow)/i.test(t)&&this.lastLogicResult){const proof=this.lastLogicResult.proof||[];if(proof.length)return finish('proof-explanation',proof.map(p=>p.conclusion+': '+p.steps.join(' → ')).join('\n'),'Replayed the evidence trail from the previous logical answer.',proof);return finish('proof-unknown','There is no proof for my previous answer. My knowledge base did not contain enough information.','The previous result was undetermined.');}
+  if(!sensitive.test(t)){
+   try{
+    let m;
+    if((m=t.match(/^horn (fact|rule|query):\s*(.+)$/i))){
+     const op=m[1].toLowerCase(),expr=m[2].replace(/[.?!]+$/,'');
+     const db=new DL.Datalog(this.hornFacts,[...R.inference.rules,...this.hornRules],R.inference.limits);
+     if(op==='fact'){const atom=DL.parseAtom(expr);if(db.add(atom)){this.hornFacts.push(atom);this.hornFacts=this.hornFacts.slice(-250);}return finish('horn-learn','Recorded '+expr+' as your assertion.','Validated ground predicate.');}
+     if(op==='rule'){const rule=DL.parseRule(expr);db.rule(rule);this.hornRules.push(rule);this.hornRules=this.hornRules.slice(-100);return finish('horn-learn','Recorded the conditional rule.','Validated range-restricted Horn clause.');}
+     const q=db.query(DL.parseAtom(expr)),proof=q.results.map(x=>({conclusion:x.atom.join(' '),steps:x.steps}));this.lastLogicResult={proof};
+     return finish('horn-query',q.results.length?q.results.map(x=>x.atom[0]+'('+x.atom.slice(1).join(', ')+')').join('; ')+'.'+(q.truncated?' Search limit reached.':''):'Not derivable from the stored facts'+(q.truncated?' within the search limit.':'.'),'Bounded forward chaining with variable unification.',proof);
+    }
+   }catch(error){return finish('horn-invalid','Could not process that rule: '+error.message,'Rule validation rejected the expression.');}
+   let m=t.match(/^(?:paraphrase|passive):\s*(.+)$/i);
+   if(m){const e=Sem.parse(m[1]);if(e)return finish('semantic-generate',Sem.realize(e,/^passive:/i.test(t)?'passive':'active'),'Compositional sentence generation from semantic roles.');}
+   const ans=Sem.ask(t,this.semanticEvents);if(ans)return finish('semantic-answer',ans.text,'Query matched a stored event role.',ans.proof);
+   const event=Sem.parse(t.replace(/^event:\s*/i,''));if(event&&(logicMode||/^event:/i.test(t))){this.semanticEvents.push(event);this.semanticEvents=this.semanticEvents.slice(-R.semantics.maxEvents);return finish('semantic-learn','Recorded the event: '+Sem.realize(event),'Stored agent, action, theme, recipient and time as an assertion.',[{conclusion:'Event',steps:[event.source,JSON.stringify(event)]}]);}
+  }
   const ar=Logic.arithmetic(body);
   if(ar&&!sensitive.test(body))return finish('arithmetic',ar.text,'Recursive expression grammar; evaluated numeric operators without code execution.',ar.proof);
   // User-taught word definitions retain priority over the external dictionary.
