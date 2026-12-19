@@ -85,3 +85,25 @@ node tests/multilingual.test.cjs
 All runtime features are offline. The reference packs are preprocessed with standard Python, not trained models. Rule and knowledge data are transparent; reference relationships are not automatically assumed correct. The semantic grammar is limited to supported event forms, and planning only uses the available action schemas. The optional importers cover simple subsets of ConceptNet TSV, Wiktextract JSONL, OpenCyc KIF and DBpedia N-Triples; these large datasets are not bundled. See knowledge/README.md.
 
 The multilingual pack has 4,500 aligned Princeton WordNet senses each for Spanish, French, Indonesian and Mandarin (11,509 distinct English keys across the selected sources). Use `Translate word: dog to Spanish`; this is sense lookup, not sentence translation. The interface includes a Horn rule editor, proof viewer, local JSON import/export, individual removal of stored assertions and events, and local document tools.
+
+
+## Per-response execution visualization
+
+Every generated chat reply includes an **Execution trace** strip, showing the selected
+rule, recorded checkpoint count and elapsed time. Expand it to inspect the actual
+processing path, grammar and tokens, classic pattern captures/reflections, memory
+collection changes, available proof steps and retained ranked response alternatives.
+Checkpoints are recorded by the engine as it runs; stages that were not reached are
+omitted. Candidate priorities are heuristic rule weights after repetition penalties,
+not probabilities or confidence levels. Timing is measured locally and includes trace
+collection overhead; it is not a benchmark.
+
+The visualization is on by default and can be hidden using **Show execution visualization**
+in the sidebar or Memory & rules (also available on mobile). Trace records are not part
+of saved memory or transcript exports. The engine exposes the latest turn via
+`engine.trace.execution`; this contains the mode, ordered checkpoints, elapsed time and
+changed memory collections, alongside the existing rule, grammar, proof and candidate
+fields. No model, network request or third-party visualization library is involved.
+
+Run the trace regression test with `node tests/trace.test.cjs`. It can use an empty
+lexical fixture for these rule-focused checks before the external packs have been built.

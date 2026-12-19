@@ -83,7 +83,7 @@ class SymbolicEliza{
   const add=(rule,score,answers,why,next=null)=>{for(const a of (Array.isArray(answers)?answers:[answers]))if(a)candidates.push({rule,score:score-(this.recent.includes(a)?40:0),text:a,why,next});};
   const finish=(rule,text,why)=>{this.lastInput=t;this.trace={turn,rule,why,analysis,candidates:[],response:text};this.recent.push(text);this.recent=this.recent.slice(-12);return text;};
   if(risk.test(t))return finish('safety',harmReply,'Explicit high-risk phrase: use a fixed safety response instead of conversation rules.');
-  if(this.mode==='classic'){const response=this.legacy.reply(t);return finish('classic-pattern',response,'Classic mode uses the original local pattern and phrase-reflection engine.');}
+  if(this.mode==='classic'){const response=this.legacy.reply(t);const result=finish('classic-pattern',response,'Classic mode uses the original local pattern and phrase-reflection engine.');this.trace.classic={...this.legacy.trace};return result;}
   if(/^(?:bye|goodbye|see you|quit|exit)[.! ]*$/i.test(t))return finish('farewell','Goodbye. You can start a fresh conversation whenever you like.','Farewell pattern.');
   if(/^(?:how (?:do|does) you work|are you (?:a robot|real|human|an? ai)|who are you|what are you|what is eliza|are you conscious|do you have feelings)\b/i.test(t))return finish('identity',"I'm a symbolic chatbot. I use handwritten grammar rules, a small lexicon, structured memory and ranked response rules. I have no consciousness or genuine understanding, and I don't use an LLM. What interests you about that?",'Question about the program itself.');
   const factQuestion=t.match(/^(?:what is|what's|where do i|what do i)\s+(?:my\s+)?(name|live|occupation|job|favourite .+?|favorite .+?)\??$/i);
@@ -165,9 +165,10 @@ class SymbolicEliza{
   // Sort stable by priority; select highest-scoring non-repeated wording.
   candidates.sort((a,b)=>b.score-a.score);
   const best=candidates[0];this.lastInput=t;this.lastQuestion=best.next;this.lastFrame=f;this.recent.push(best.text);this.recent=this.recent.slice(-12);
-  this.trace={turn,rule:best.rule,why:best.why,analysis,candidates:candidates.slice(0,8).map(({rule,score,text})=>({rule,score,text})),response:best.text};
+  this.trace={turn,rule:best.rule,why:best.why,analysis,candidates:candidates.slice(0,8).map(({rule,score,text,why})=>({rule,score,text,why})),response:best.text};
   return best.text;
  }
 }
 root.SymbolicEliza=SymbolicEliza;if(typeof module!=='undefined')module.exports={SymbolicEliza,parse,reflect};
 })(typeof window!=='undefined'?window:globalThis);
+

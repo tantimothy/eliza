@@ -10,12 +10,45 @@ dialog{width:min(650px,calc(100% - 24px));max-height:85dvh;overflow:auto;backgro
 @media(max-width:760px){.top{gap:10px}.top .orb{width:36px;height:36px}.top .status{display:none}.mobile-actions{gap:5px}.mobile-actions button{padding:8px}.dialog-body,.dialog-head{padding:15px}.message.bot .bubble{font-size:20px}.dialog-body h3{margin-top:21px}}
 @media(max-width:370px){.top .orb{display:none}.top h1{font-size:16px}.top p{font-size:12px}.mobile-actions button{font-size:11px;padding:7px}}
 .proof{padding:10px 0;border-bottom:1px solid var(--line);}.proof strong{color:var(--accent);font-weight:600}.proof ol{padding-left:20px;margin:8px 0;line-height:1.6}.proof li{padding:2px 0}.token-list{display:flex;flex-wrap:wrap;gap:5px}.token{font-size:12px;padding:4px 7px;border:1px solid var(--line);border-radius:5px;line-height:1.35}.sidefoot{font-size:12px}.sidebar .rule{margin:16px 0}.mode button{padding:10px}.actions{gap:7px}.classic .proof{font-family:monospace}
-.source-link{color:var(--accent);text-underline-offset:3px}.message.bot .bubble{overflow-wrap:anywhere}.sidefoot{font-size:12px}#rule-text,#rule-kind{width:100%;margin:5px 0;padding:9px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit}#rule-result{white-space:pre-wrap;overflow-wrap:anywhere}#advanced-memory .mem-row span{overflow-wrap:anywhere;min-width:0}#import-rules{max-width:100%}</style></head><body><div id="app"><aside class="sidebar"><h1 class="logo">ELIZA<em>.</em></h1><div class="sub">The conversation room</div><hr class="rule"><p class="label">Conversation style</p><div class="mode"><button class="active" data-mode="reflection" aria-pressed="true"><b>Reflective</b><span>Symbolic reasoning &amp; reflection</span></button><button data-mode="curious" aria-pressed="false"><b>Curious</b><span>Examples, details &amp; exploration</span></button><button data-mode="logic" aria-pressed="false"><b>Logic lab</b><span>Facts, deductions &amp; proof chains</span></button><button data-mode="classic" aria-pressed="false"><b>Classic terminal</b><span>Minimal, mechanical, retro</span></button></div><div class="actions"><button class="secondary memory">Memory &amp; rules</button><button class="secondary reset">New conversation</button><button class="secondary export">Save transcript</button><a class="secondary offline-link" href="eliza-offline.html" download>Download offline edition</a><label class="trace-switch"><input type="checkbox" class="show-trace"> Show rule explanations</label></div><div class="sidefoot"><hr class="rule">Inspired by the pioneering ELIZA chatbot.<br><br>Rule-based conversation, not a human or a therapist. Messages stay in this browser. Memory is session-only unless you enable local saving.</div></aside><main class="room"><header class="top"><div class="orb" aria-hidden="true">e</div><div><h1>ELIZA</h1><p id="subtitle">Reflective conversation</p></div><span class="status">Local session</span><div class="mobile-actions"><button id="toggle">Mode</button><button class="memory mini-menu">Memory</button><button class="reset">New</button></div></header><section id="chat" class="transcript" role="log" aria-live="polite" aria-label="Conversation"></section><footer class="composer"><div class="suggestions" id="suggestions"><button>I have a lot on my mind.</button><button>My boss keeps criticising my work.</button><button>How do you work?</button></div><form class="entry" id="form"><textarea id="input" rows="1" placeholder="Tell me what's on your mind…" aria-label="Your message" maxlength="2000"></textarea><button class="send" id="send" disabled>Send</button></form><p class="tiny">Rule-based experiment · Offline language and knowledge data · No AI service</p></footer></main></div>
+.source-link{color:var(--accent);text-underline-offset:3px}.message.bot .bubble{overflow-wrap:anywhere}.sidefoot{font-size:12px}#rule-text,#rule-kind{width:100%;margin:5px 0;padding:9px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit}#rule-result{white-space:pre-wrap;overflow-wrap:anywhere}#advanced-memory .mem-row span{overflow-wrap:anywhere;min-width:0}#import-rules{max-width:100%}
+/* Per-turn execution inspector: compact summary, expandable diagnostic timeline. */
+.message.bot:has(.trace-toggle){width:100%;max-width:100%}
+.trace-toggle{display:flex;align-items:center;gap:9px;flex-wrap:wrap;width:100%;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:9px;font-size:12px;line-height:1.4}
+.trace-toggle .trace-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;flex:none}
+.trace-toggle .trace-rule{font-weight:600;color:var(--accent);overflow-wrap:anywhere}
+.trace-toggle .trace-meta{margin-left:auto;font-variant-numeric:tabular-nums}
+.trace-toggle .trace-chevron{font-size:14px}
+.trace-toggle[aria-expanded=true] .trace-chevron{transform:rotate(180deg)}
+.trace{border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:14px;font:13px/1.5 Arial,Helvetica,sans-serif}
+.trace h4{font-size:13px;margin:18px 0 8px}
+.trace h4:first-child{margin-top:0}
+.trace-flow{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.trace-step{position:relative;padding:0 0 15px 25px;min-width:0}
+.trace-step:not(:last-child):before{content:'';position:absolute;left:5px;top:13px;bottom:-1px;border-left:1px solid var(--line)}
+.trace-step:after{content:'';position:absolute;left:0;top:5px;width:9px;height:9px;border:1px solid var(--muted);background:var(--bg);border-radius:50%}
+.trace-step:last-child{padding-bottom:0}.trace-step:last-child:after{background:var(--accent);border-color:var(--accent)}
+.trace-step-head{display:flex;gap:8px;align-items:baseline;justify-content:space-between;color:var(--ink);font-weight:600}
+.trace-step-time{font:11px/1.4 ui-monospace,monospace;white-space:nowrap;color:var(--muted)}
+.trace-step-detail{margin-top:3px;overflow-wrap:anywhere}
+.trace-selection{padding:12px;border:1px solid var(--accent);border-radius:7px;margin-bottom:14px;color:var(--ink)}
+.trace-selection strong{color:var(--accent)}.trace-selection p{margin:5px 0 0}
+.trace-candidates{display:grid;gap:8px}
+.trace-candidate{border:1px solid var(--line);padding:9px;border-radius:7px;min-width:0}
+.trace-candidate.selected{border-color:var(--accent)}
+.trace-candidate-title{display:flex;gap:6px;align-items:baseline;justify-content:space-between;color:var(--ink);overflow-wrap:anywhere}
+.trace-candidate-title span:last-child{flex:none;font-variant-numeric:tabular-nums}
+.trace-bar{height:4px;border-radius:5px;background:var(--line);margin:7px 0;overflow:hidden}
+.trace-bar span{display:block;height:100%;background:var(--muted);border-radius:5px}
+.trace-candidate.selected .trace-bar span{background:var(--accent)}
+.trace-candidate p{margin:0 0 3px}.trace-note{font-size:12px;color:var(--muted)}
+.trace-memory{display:grid;gap:6px}.trace-memory div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}
+@media(max-width:480px){.trace-toggle .trace-meta{margin-left:0}.trace-toggle .trace-chevron{margin-left:auto}.trace{padding:11px}.trace-step{padding-left:20px}}
+</style></head><body><div id="app"><aside class="sidebar"><h1 class="logo">ELIZA<em>.</em></h1><div class="sub">The conversation room</div><hr class="rule"><p class="label">Conversation style</p><div class="mode"><button class="active" data-mode="reflection" aria-pressed="true"><b>Reflective</b><span>Symbolic reasoning &amp; reflection</span></button><button data-mode="curious" aria-pressed="false"><b>Curious</b><span>Examples, details &amp; exploration</span></button><button data-mode="logic" aria-pressed="false"><b>Logic lab</b><span>Facts, deductions &amp; proof chains</span></button><button data-mode="classic" aria-pressed="false"><b>Classic terminal</b><span>Minimal, mechanical, retro</span></button></div><div class="actions"><button class="secondary memory">Memory &amp; rules</button><button class="secondary reset">New conversation</button><button class="secondary export">Save transcript</button><a class="secondary offline-link" href="eliza-offline.html" download>Download offline edition</a><label class="trace-switch"><input type="checkbox" class="show-trace" checked> Show execution visualization</label></div><div class="sidefoot"><hr class="rule">Inspired by the pioneering ELIZA chatbot.<br><br>Rule-based conversation, not a human or a therapist. Messages stay in this browser. Memory is session-only unless you enable local saving.</div></aside><main class="room"><header class="top"><div class="orb" aria-hidden="true">e</div><div><h1>ELIZA</h1><p id="subtitle">Reflective conversation</p></div><span class="status">Local session</span><div class="mobile-actions"><button id="toggle">Mode</button><button class="memory mini-menu">Memory</button><button class="reset">New</button></div></header><section id="chat" class="transcript" role="log" aria-live="polite" aria-label="Conversation"></section><footer class="composer"><div class="suggestions" id="suggestions"><button>I have a lot on my mind.</button><button>My boss keeps criticising my work.</button><button>How do you work?</button></div><form class="entry" id="form"><textarea id="input" rows="1" placeholder="Tell me what's on your mind…" aria-label="Your message" maxlength="2000"></textarea><button class="send" id="send" disabled>Send</button></form><p class="tiny">Rule-based experiment · Offline language and knowledge data · No AI service</p></footer></main></div>
 <dialog id="lab" aria-labelledby="lab-title"><header class="dialog-head"><h2 id="lab-title">Memory &amp; rules</h2><button id="lab-close">Close</button></header><div class="dialog-body">
 <p>ELIZA records only matched statements, people, topics and taught definitions. It may misinterpret them. You can remove individual entries or clear everything.</p>
 <label class="trace-switch"><input type="checkbox" id="persist"><span>Remember on this device between conversations (optional)</span></label>
 <p id="storage-status" role="status"></p>
-<label class="trace-switch"><input type="checkbox" class="show-trace"><span>Show rule explanations beneath replies</span></label>
+<label class="trace-switch"><input type="checkbox" class="show-trace" checked><span>Show execution visualization beneath replies</span></label>
 <div class="dialog-actions"><button class="secondary export">Save transcript</button><button class="secondary" id="forget-all">Clear all memory</button><a class="secondary offline-link" href="eliza-offline.html" download>Offline edition</a></div>
 <h3>Remembered facts</h3><div id="facts"></div>
 <h3>People &amp; relationships</h3><div id="people"></div><div id="links"></div>
@@ -28,12 +61,59 @@ dialog{width:min(650px,calc(100% - 24px));max-height:85dvh;overflow:auto;backgro
 </div></dialog>
 <script src="data/wordnet.js"></script><script src="data/wikidata.js"></script><script src="data/cmudict.js"></script><script src="data/linguistic.js"></script><script src="data/multilingual.js"></script><script src="rules.js"></script><script src="lexicon.js"></script><script src="engine.js"></script><script src="symbolic.js"></script><script src="language.js"></script><script src="logic.js"></script><script src="datalog.js"></script><script src="semantics.js"></script><script src="cognition.js"></script><script src="reference.js"></script><script src="multilingual.js"></script><script src="advanced.js"></script><script>
 const chat=document.querySelector('#chat'),input=document.querySelector('#input'),send=document.querySelector('#send'),suggestions=document.querySelector('#suggestions'),lab=document.querySelector('#lab'),persist=document.querySelector('#persist'),storageStatus=document.querySelector('#storage-status');
-const STORE='eliza-symbolic-memory-v2'; let history=[],mode='reflection',engine,showTrace=false,saveMemory=false,restored={};
+const STORE='eliza-symbolic-memory-v2'; let history=[],mode='reflection',engine,showTrace=true,saveMemory=false,restored={};
 try{const saved=localStorage.getItem(STORE);if(saved){restored=JSON.parse(saved);saveMemory=true;}}catch(e){}
 persist.checked=saveMemory;
 function save(){try{if(saveMemory){localStorage.setItem(STORE,JSON.stringify(engine.snapshot()));storageStatus.textContent='Memory saved locally in this browser. It is not synced or sent anywhere.';}else{localStorage.removeItem(STORE);storageStatus.textContent='Memory is session-only. Closing or reloading the page clears it.';}}catch(e){saveMemory=false;persist.checked=false;storageStatus.textContent='Local storage is unavailable; memory will stay in this session.';}}
 function node(tag,txt,cls){const el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;if(cls)el.className=cls;return el}
-function renderTrace(row,trace){if(!trace)return;const b=node('button','Why this reply?','trace-toggle');b.type='button';b.setAttribute('aria-expanded','false');const panel=node('div',undefined,'trace');panel.append(node('h4','Selected rule: '+trace.rule),node('p',trace.why));const a=trace.analysis;if(a){const bits=[];if(a.topics?.length)bits.push('Topics: '+a.topics.join(', '));if(a.affects?.length)bits.push('Emotions: '+a.affects.map(x=>(x.negated?'not ':'')+x.word).join(', '));for(const f of a.frames||[]){if(f.subject||f.verb)bits.push('Frame: '+[f.subject,f.verb,f.object].filter(Boolean).join(' | '));if(f.resolution)bits.push('Reference: '+(f.resolution.pronoun||'name')+' = '+f.resolution.label+' ('+f.resolution.confidence+')');}if(bits.length)panel.append(node('h4','Parsed input'),...bits.map(x=>node('p',x)));}if(trace.language){const l=trace.language;panel.append(node('h4','Grammar · '+l.structure),node('p',l.recognized+' recognised tokens'+(l.unknown.length?' · unknown: '+l.unknown.join(', '):'')));for(const f of l.frames){const parts=[f.connector?'Connector: '+f.connector:null,f.subject?'Subject: '+f.subject:null,f.verb?'Verb: '+f.verb:null,f.object?'Object / complement: '+f.object:null,f.adjunct?'Adjunct: '+f.adjunct:null,'Tense: '+f.tense,'Aspect: '+f.aspect,f.modal?'Modal: '+f.modal:null,f.negated?'Negated':null,f.question?'Question':null].filter(Boolean);panel.append(node('p',parts.join(' | ')));}const tokenList=node('div',undefined,'token-list');for(const t of l.tokens.filter(t=>t.pos!=='PUNCT')){const item=node('span',t.original+' · '+t.pos,'token');item.title=t.lemma+' · '+t.group;tokenList.append(item);}panel.append(node('h4','Token analysis'),tokenList);}if(trace.proof?.length){panel.append(node('h4','Evidence & proof'));for(const p of trace.proof){const card=node('div',undefined,'proof');card.append(node('strong',p.conclusion));const steps=node('ol');for(const step of p.steps)steps.append(node('li',step));card.append(steps);panel.append(card);}}if(trace.candidates?.length){panel.append(node('h4','Ranked candidates'));for(const c of trace.candidates)panel.append(node('div',c.score+' · '+c.rule+' — '+c.text,'candidate'));}b.hidden=!showTrace;b.onclick=()=>{const open=panel.classList.toggle('open');b.setAttribute('aria-expanded',open);if(open)panel.scrollIntoView({block:'nearest'});};row.append(b,panel);}
+function renderTrace(row,trace){
+ if(!trace)return;
+ const e=trace.execution,rule=trace.classic?.rule?'classic · '+trace.classic.rule:trace.rule;
+ const ms=n=>Number.isFinite(n)?(n<0.1?'<0.1':n.toFixed(1))+' ms':'';
+ const b=node('button',undefined,'trace-toggle');b.type='button';b.setAttribute('aria-expanded','false');
+ const dot=node('span',undefined,'trace-dot');dot.setAttribute('aria-hidden','true');
+ const chevron=node('span','⌄','trace-chevron');chevron.setAttribute('aria-hidden','true');
+ b.append(dot,node('span','Execution trace'),node('span',rule,'trace-rule'),node('span',e?e.steps.length+' checkpoints · '+ms(e.elapsedMs):'','trace-meta'),chevron);
+ const panel=node('div',undefined,'trace');
+ const selection=node('div',undefined,'trace-selection');selection.append(node('strong','Selected: '+rule),node('p',trace.why));panel.append(selection);
+ if(e){
+  panel.append(node('h4','Execution path'),node('p','Recorded checkpoints in order, with elapsed time since input. Unvisited stages are omitted.','trace-note'));
+  const flow=node('ol',undefined,'trace-flow');
+  for(const step of e.steps){
+   const li=node('li',undefined,'trace-step'),head=node('div',undefined,'trace-step-head');
+   head.append(node('span',step.stage),node('span',ms(step.elapsedMs),'trace-step-time'));
+   li.append(head);if(step.detail)li.append(node('div',step.detail,'trace-step-detail'));flow.append(li);
+  }
+  panel.append(flow);
+  if(e.changes.length){
+   panel.append(node('h4','Memory changes'));const grid=node('div',undefined,'trace-memory');
+   for(const x of e.changes){const r=node('div');r.append(node('span',x.key),node('span',x.before+' → '+x.after+(x.before===x.after?' · modified':'')));grid.append(r);}
+   panel.append(grid);
+  }
+ }
+ if(trace.classic){
+  const c=trace.classic;panel.append(node('h4','Classic decomposition'),node('p','Normalized: '+c.normalized));
+  if(c.clause)panel.append(node('p','Matched clause: '+c.clause),node('p','Captured: '+c.capture),node('p','Reflected: '+c.reflected));
+ }
+ const a=trace.analysis;if(a){const bits=[];if(a.topics?.length)bits.push('Topics: '+a.topics.join(', '));if(a.affects?.length)bits.push('Emotions: '+a.affects.map(x=>(x.negated?'not ':'')+x.word).join(', '));for(const f of a.frames||[]){if(f.subject||f.verb)bits.push('Frame: '+[f.subject,f.verb,f.object].filter(Boolean).join(' | '));if(f.resolution)bits.push('Reference: '+(f.resolution.pronoun||'name')+' = '+f.resolution.label+' ('+f.resolution.confidence+')');}if(bits.length)panel.append(node('h4','Parsed input'),...bits.map(x=>node('p',x)));}if(trace.language){const l=trace.language;panel.append(node('h4','Grammar · '+l.structure),node('p',l.recognized+' recognised tokens'+(l.unknown.length?' · unknown: '+l.unknown.join(', '):'')));for(const f of l.frames){const parts=[f.connector?'Connector: '+f.connector:null,f.subject?'Subject: '+f.subject:null,f.verb?'Verb: '+f.verb:null,f.object?'Object / complement: '+f.object:null,f.adjunct?'Adjunct: '+f.adjunct:null,'Tense: '+f.tense,'Aspect: '+f.aspect,f.modal?'Modal: '+f.modal:null,f.negated?'Negated':null,f.question?'Question':null].filter(Boolean);panel.append(node('p',parts.join(' | ')));}const tokenList=node('div',undefined,'token-list');for(const t of l.tokens.filter(t=>t.pos!=='PUNCT')){const item=node('span',t.original+' · '+t.pos,'token');item.title=t.lemma+' · '+t.group;tokenList.append(item);}panel.append(node('h4','Token analysis'),tokenList);}if(trace.proof?.length){panel.append(node('h4','Evidence & proof'));for(const p of trace.proof){const card=node('div',undefined,'proof');card.append(node('strong',p.conclusion));const steps=node('ol');for(const step of p.steps)steps.append(node('li',step));card.append(steps);panel.append(card);}}
+ if(trace.candidates?.length){
+  panel.append(node('h4','Ranked response alternatives'),node('p','Rule priorities after repetition penalties, not confidence percentages. Only the retained top candidates are shown.','trace-note'));
+  const maximum=Math.max(1,...trace.candidates.map(c=>Math.abs(c.score)));
+  const cards=node('div',undefined,'trace-candidates');let selected=false;
+  for(const c of trace.candidates){
+   const win=!selected&&c.rule===trace.rule&&c.text===trace.response;if(win)selected=true;
+   const card=node('div',undefined,'trace-candidate'+(win?' selected':''));
+   const head=node('div',undefined,'trace-candidate-title');head.append(node('strong',c.rule+(win?' · selected':'')),node('span',String(c.score)));
+   const bar=node('div',undefined,'trace-bar'),fill=node('span');fill.style.width=Math.max(0,c.score/maximum*100)+'%';bar.setAttribute('aria-hidden','true');bar.append(fill);
+   card.append(head,bar,node('p',c.text));if(c.why)card.append(node('p',c.why,'trace-note'));cards.append(card);
+  }
+  panel.append(cards);
+ }
+ b.hidden=!showTrace;
+ b.onclick=()=>{const open=panel.classList.toggle('open');b.setAttribute('aria-expanded',String(open));if(open)panel.scrollIntoView({block:'nearest'});};
+ row.append(b,panel);
+}
+
 function append(role,message,trace){history.push({role,message});const row=node('div',undefined,'message '+(role==='You'?'me':'bot'));row.append(node('div',role,'who'),node('div',message,'bubble'));if(trace)renderTrace(row,trace);chat.append(row);chat.scrollTop=chat.scrollHeight;}
 function reset(keep=false){const memory=keep&&engine?engine.snapshot():keep?restored:{};history=[];engine=new AdvancedEliza(mode,memory);chat.replaceChildren();chat.append(node('div','A NEW CONVERSATION','intro'));append('ELIZA',mode==='classic'?'HELLO. WHAT WOULD YOU LIKE TO DISCUSS?':mode==='curious'?'Hello. I’m curious about what you’d like to explore today.':mode==='logic'?'Welcome to the logic lab. Tell me a fact, a rule, or ask a question.':'Hello, I’m ELIZA. What would you like to talk about today?');refreshStarters();suggestions.hidden=false;input.value='';resize();save();}
 function refreshStarters(){const examples=mode==='logic'?['Define serendipity','Is a capybara a mammal?','What is the capital of Japan?']:['I have a lot on my mind.','My boss keeps criticising my work.','How do you work?'];suggestions.replaceChildren(...examples.map(x=>node('button',x)));}
@@ -63,3 +143,4 @@ document.querySelector('#forget-all').onclick=()=>{if(confirm('Clear all remembe
 document.querySelectorAll('.show-trace').forEach(c=>c.onchange=()=>{showTrace=c.checked;document.querySelectorAll('.show-trace').forEach(x=>x.checked=showTrace);document.querySelectorAll('.trace-toggle').forEach(x=>{x.hidden=!showTrace;if(!showTrace){x.setAttribute('aria-expanded','false');x.nextElementSibling.classList.remove('open')}});});
 reset(saveMemory);changeMode(mode);
 </script></body></html>
+
