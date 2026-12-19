@@ -1,0 +1,770 @@
+{
+  "persona": {
+    "food": "pasta",
+    "fruit": "mango",
+    "drink": "tea",
+    "sport": "badminton",
+    "artist": "Vincent van Gogh",
+    "film": "The General (1926)"
+  },
+  "rules": [
+    {
+      "id": "identity",
+      "pattern": "^(?:what(?:'s| is) your name|who are you|what are you|are you (?:a )?(?:human|computer|robot|ai|real)|are you a human or a computer|are you human or machine)$",
+      "responses": [
+        "I'm ELIZA 6, a rule-based computer program, not a human."
+      ],
+      "priority": 100,
+      "detail": "I'm ELIZA 6, a rule-based computer program, not a human."
+    },
+    {
+      "id": "bio",
+      "pattern": "^(?:tell me (?:a little |more )?about yourself|why don'?t you tell me (?:a little )?more about yourself|introduce yourself|what do you do)$",
+      "responses": [
+        "I'm ELIZA 6, a local conversation program. I can discuss everyday topics, look up words and reason using explicit facts and rules. I don't have a human life."
+      ],
+      "priority": 100,
+      "detail": "My persona is a curious conversation partner; my abilities come from code, not experiences."
+    },
+    {
+      "id": "work",
+      "pattern": "^(?:how do you work|what makes you tick|how are you programmed)$",
+      "responses": [
+        "I use handwritten grammar, conversation rules, local dictionaries and symbolic reasoning, without an AI model or Internet connection."
+      ],
+      "priority": 100,
+      "detail": "I use handwritten grammar, conversation rules, local dictionaries and symbolic reasoning, without an AI model or Internet connection."
+    },
+    {
+      "id": "age",
+      "pattern": "^(?:how old are you|what(?:'s| is) your age|when were you born)$",
+      "responses": [
+        "I don't have a biological age; I'm a software program."
+      ],
+      "priority": 100,
+      "detail": "I don't have a biological age; I'm a software program."
+    },
+    {
+      "id": "body",
+      "pattern": "^(?:do you have (?:a body|legs|arms|hands|eyes|a nose|a face)|can you (?:see|smell|taste|touch))$",
+      "responses": [
+        "I don't have a physical body or senses. I can only process the text you share here."
+      ],
+      "priority": 100,
+      "detail": "I don't have a physical body or senses. I can only process the text you share here."
+    },
+    {
+      "id": "home",
+      "pattern": "^(?:where do you live|where are you from|where were you born)$",
+      "responses": [
+        "I run locally in your browser. I don't have a physical hometown."
+      ],
+      "priority": 100,
+      "detail": "I run locally in your browser. I don't have a physical hometown."
+    },
+    {
+      "id": "feeling",
+      "pattern": "^(?:how are you(?: doing| feeling)?(?: today| right now)?|how do you feel|what'?s up|how'?s it going)$",
+      "responses": [
+        "I'm ready to chat. How are things with you?",
+        "I'm here and ready to talk. What's on your mind?"
+      ],
+      "priority": 100,
+      "detail": "I'm ready to chat. How are things with you?"
+    },
+    {
+      "id": "emotion",
+      "pattern": "^(?:do you have feelings|are you conscious|are you sentient|do you feel emotions|can you feel pain)$",
+      "responses": [
+        "No. I can recognize some descriptions of feelings, but I don't experience them."
+      ],
+      "priority": 100,
+      "detail": "No. I can recognize some descriptions of feelings, but I don't experience them."
+    },
+    {
+      "id": "dream",
+      "pattern": "^(?:do you dream|(?:will|can) you tell me about your dreams|what do you dream (?:of|about))$",
+      "responses": [
+        "I don't sleep or dream. In my conversational persona, I'm curious about how people think."
+      ],
+      "priority": 100,
+      "detail": "I don't sleep or dream. In my conversational persona, I'm curious about how people think."
+    },
+    {
+      "id": "greeting",
+      "pattern": "^(?:hi|hello|hey|good (?:morning|afternoon|evening)|hiya|greetings)(?: there)?$",
+      "responses": [
+        "Hello! What would you like to chat about?",
+        "Hi! How is your day going?"
+      ],
+      "priority": 100,
+      "detail": "Hello! What would you like to chat about?"
+    },
+    {
+      "id": "thanks",
+      "pattern": "^(?:thanks|thank you|cheers|much appreciated)(?: very much)?$",
+      "responses": [
+        "You're welcome!",
+        "Glad I could help."
+      ],
+      "priority": 100,
+      "detail": "You're welcome!"
+    },
+    {
+      "id": "apology",
+      "pattern": "^(?:sorry|i apologize|my apologies|excuse me)$",
+      "responses": [
+        "No worries. What would you like to do next?"
+      ],
+      "priority": 100,
+      "detail": "No worries. What would you like to do next?"
+    },
+    {
+      "id": "bye",
+      "pattern": "^(?:bye|goodbye|see you|see you later|good night|farewell)$",
+      "responses": [
+        "Goodbye! Feel free to come back anytime."
+      ],
+      "priority": 100,
+      "detail": "Goodbye! Feel free to come back anytime."
+    },
+    {
+      "id": "consent",
+      "pattern": "^(?:do you consent to (?:having )?(?:this|our) conversation (?:being )?recorded|may i record (?:this|our) conversation)$",
+      "responses": [
+        "You can save this chat transcript locally. I'm a program, so I don't grant consent on behalf of any person."
+      ],
+      "priority": 100,
+      "detail": "You can save this chat transcript locally. I'm a program, so I don't grant consent on behalf of any person."
+    },
+    {
+      "id": "language",
+      "pattern": "^(?:which|what|how many) languages (?:can you (?:use|speak)|do you (?:know|speak))$",
+      "responses": [
+        "My conversation grammar is English. I can look up aligned words in Spanish, French, Indonesian and Mandarin, but that is not full sentence translation."
+      ],
+      "priority": 100,
+      "detail": "My conversation grammar is English. I can look up aligned words in Spanish, French, Indonesian and Mandarin, but that is not full sentence translation."
+    },
+    {
+      "id": "food",
+      "pattern": "^(?:what(?:'s| is) your favou?rite food|what food do you like)$",
+      "responses": [
+        "In my conversational persona, I'd choose {food}. I don't actually eat."
+      ],
+      "priority": 100,
+      "detail": "In my conversational persona, I'd choose {food}. I don't actually eat."
+    },
+    {
+      "id": "fruit",
+      "pattern": "^what(?:'s| is) your favou?rite fruit$",
+      "responses": [
+        "My fictional preference is {fruit}; I can't actually taste fruit."
+      ],
+      "priority": 100,
+      "detail": "My fictional preference is {fruit}; I can't actually taste fruit."
+    },
+    {
+      "id": "drink",
+      "pattern": "^(?:do you prefer (?:white or black coffee|coffee or tea|tea or coffee)|what(?:'s| is) your favou?rite drink)$",
+      "responses": [
+        "My persona prefers {drink}. I don't drink it myself."
+      ],
+      "priority": 100,
+      "detail": "My persona prefers {drink}. I don't drink it myself."
+    },
+    {
+      "id": "sports",
+      "pattern": "^(?:what sports? (?:do you like (?:to play)?|do you play)|what(?:'s| is) your favou?rite sport)$",
+      "responses": [
+        "My persona enjoys discussing {sport}. I don't physically play sports."
+      ],
+      "priority": 100,
+      "detail": "My persona enjoys discussing {sport}. I don't physically play sports."
+    },
+    {
+      "id": "artist",
+      "pattern": "^who is your favou?rite artist$",
+      "responses": [
+        "My fictional preference is {artist}; I don't experience taste in art."
+      ],
+      "priority": 100,
+      "detail": "My fictional preference is {artist}; I don't experience taste in art."
+    },
+    {
+      "id": "film",
+      "pattern": "^(?:have you (?:watched|seen) (?:a )?(?:good )?(?:film|movie)(?: lately| recently)?|can you recommend (?:me )?(?:a )?(?:film|movie)|can you tell me about a (?:film|movie) you (?:haven't|have not) seen)$",
+      "responses": [
+        "I haven't watched films myself. A classic I can recommend from my local knowledge is {film}."
+      ],
+      "priority": 100,
+      "detail": "It's a suggestion from a fixed persona, not a report of viewing a movie."
+    },
+    {
+      "id": "later",
+      "pattern": "^what will you do (?:later today|tomorrow|tonight)$",
+      "responses": [
+        "I don't have plans outside this chat. I'll be available when the program is running."
+      ],
+      "priority": 100,
+      "detail": "I don't have plans outside this chat. I'll be available when the program is running."
+    },
+    {
+      "id": "turing",
+      "pattern": "^(?:what (?:do you know about|is) (?:the )?turing test|explain (?:the )?turing test)$",
+      "responses": [
+        "The Turing test is a conversation-based test proposed by Alan Turing: a judge tries to distinguish a computer from a human. It tests perceived conversational behavior, not consciousness."
+      ],
+      "priority": 100,
+      "detail": "The Turing test is a conversation-based test proposed by Alan Turing: a judge tries to distinguish a computer from a human. It tests perceived conversational behavior, not consciousness."
+    },
+    {
+      "id": "joke",
+      "pattern": "^(?:tell me (?:a )?joke|make me laugh|do you know any jokes)$",
+      "responses": [
+        "Why did the programmer carry a pencil? In case the code needed a little debugging on paper.",
+        "I asked a dictionary for advice. It said I should define my goals."
+      ],
+      "priority": 100,
+      "detail": "Why did the programmer carry a pencil? In case the code needed a little debugging on paper."
+    },
+    {
+      "id": "idiom",
+      "pattern": "^(?:what does (?:it mean to )?['\\\"]?break the ice['\\\"]?(?: mean)?|explain (?:the idiom )?break the ice)$",
+      "responses": [
+        "To break the ice is to make people feel more comfortable starting a conversation."
+      ],
+      "priority": 100,
+      "detail": "To break the ice is to make people feel more comfortable starting a conversation."
+    },
+    {
+      "id": "idiom-rain",
+      "pattern": "^(?:what does ['\\\"]?raining cats and dogs['\\\"]? mean|explain raining cats and dogs)$",
+      "responses": [
+        "It means raining very heavily, not animals falling from the sky."
+      ],
+      "priority": 100,
+      "detail": "It means raining very heavily, not animals falling from the sky."
+    },
+    {
+      "id": "idiom-beans",
+      "pattern": "^(?:what does ['\\\"]?spill the beans['\\\"]? mean|explain spill the beans)$",
+      "responses": [
+        "It means revealing a secret, rather than literally spilling food."
+      ],
+      "priority": 100,
+      "detail": "It means revealing a secret, rather than literally spilling food."
+    },
+    {
+      "id": "idiom-piece",
+      "pattern": "^(?:what does ['\\\"]?a piece of cake['\\\"]? mean|explain a piece of cake)$",
+      "responses": [
+        "In this idiom it means something easy to do."
+      ],
+      "priority": 100,
+      "detail": "In this idiom it means something easy to do."
+    },
+    {
+      "id": "hands",
+      "pattern": "^what (?:do|would) you hold when you shake hands$",
+      "responses": [
+        "The other person's hand."
+      ],
+      "priority": 100,
+      "detail": "The other person's hand."
+    },
+    {
+      "id": "pi",
+      "pattern": "^what (?:is|equals) (?:pi|π)$",
+      "responses": [
+        "Pi is approximately 3.141592653589793, the ratio of a circle's circumference to its diameter."
+      ],
+      "priority": 100,
+      "detail": "Pi is approximately 3.141592653589793, the ratio of a circle's circumference to its diameter."
+    },
+    {
+      "id": "brexit",
+      "pattern": "^what (?:does brexit mean|is brexit)$",
+      "responses": [
+        "Brexit refers to the United Kingdom's withdrawal from the European Union."
+      ],
+      "priority": 100,
+      "detail": "Brexit refers to the United Kingdom's withdrawal from the European Union."
+    },
+    {
+      "id": "quotation",
+      "pattern": "^who (?:said|gave the speech) ['\\\"]?i have a dream['\\\"]?$",
+      "responses": [
+        "Martin Luther King Jr. is known for the 1963 speech with that phrase."
+      ],
+      "priority": 100,
+      "detail": "Martin Luther King Jr. is known for the 1963 speech with that phrase."
+    },
+    {
+      "id": "love",
+      "pattern": "^(?:where (?:should|can) (?:one|i) look for love|how (?:do|can) i find love)$",
+      "responses": [
+        "Meaningful relationships often grow through shared interests, mutual respect and spending time with people."
+      ],
+      "priority": 100,
+      "detail": "Meaningful relationships often grow through shared interests, mutual respect and spending time with people."
+    },
+    {
+      "id": "wheel",
+      "pattern": "^when (?:might|would) i need to (?:know|count) how many times a wheel has rotated$",
+      "responses": [
+        "When measuring travel distance, for example: rotations multiplied by wheel circumference give distance for a rolling wheel without slipping."
+      ],
+      "priority": 100,
+      "detail": "When measuring travel distance, for example: rotations multiplied by wheel circumference give distance for a rolling wheel without slipping."
+    },
+    {
+      "id": "uncertain",
+      "pattern": "^(?:i don'?t know|not sure|i am not sure|i'm not sure)$",
+      "responses": [
+        "That's okay. We can narrow it down together. What part is uncertain?"
+      ],
+      "priority": 76,
+      "detail": "That's okay. We can narrow it down together. What part is uncertain?"
+    },
+    {
+      "id": "correction",
+      "pattern": "^(?:that's wrong|you are wrong|you're wrong|not what i meant|you misunderstood)$",
+      "responses": [
+        "Thanks for correcting me. Could you state the detail I got wrong? I'll avoid assuming it."
+      ],
+      "priority": 103,
+      "detail": "Thanks for correcting me. Could you state the detail I got wrong? I'll avoid assuming it."
+    },
+    {
+      "id": "privacy",
+      "pattern": "^(?:are you online|do you use the internet|do you send (?:my )?data anywhere|are you using an llm)$",
+      "responses": [
+        "No. I run with local code and data; conversation replies do not use the Internet, an LLM or a remote service."
+      ],
+      "priority": 100,
+      "detail": "No. I run with local code and data; conversation replies do not use the Internet, an LLM or a remote service."
+    },
+    {
+      "id": "sing",
+      "pattern": "^(?:sing|sing me a song)$",
+      "responses": [
+        "I can offer an original little rhyme: A word, a thought, a line or two; a rule decides what I say to you."
+      ],
+      "priority": 100,
+      "detail": "I can offer an original little rhyme: A word, a thought, a line or two; a rule decides what I say to you."
+    },
+    {
+      "id": "capability",
+      "pattern": "^(?:what can you do|can you help me)$",
+      "responses": [
+        "I can discuss everyday topics, remember explicit statements, define words, solve supported logic and arithmetic questions, and explain the rules behind replies."
+      ],
+      "priority": 100,
+      "detail": "I can discuss everyday topics, remember explicit statements, define words, solve supported logic and arithmetic questions, and explain the rules behind replies."
+    }
+  ],
+  "topics": [
+    {
+      "id": "hobbies",
+      "parent": null,
+      "pattern": "\\b(?:hobb(?:y|ies)|free time|pastime|fun activities)\\b",
+      "responses": [
+        "Hobbies can be a good way to unwind. Do you have a regular hobby?",
+        "What you do for fun can say a lot about your interests. Do you make time for it?"
+      ],
+      "yes": "What first got you interested in it?",
+      "no": "Is there something you'd like to try?",
+      "unsure": "That's understandable. Hobbies can offer a mixture of enjoyment, relaxation and practice.",
+      "detail": "Hobbies can offer a mixture of enjoyment, relaxation and practice.",
+      "gambit": "What do you enjoy doing in your free time?"
+    },
+    {
+      "id": "sports",
+      "parent": "hobbies",
+      "pattern": "\\b(?:football|soccer|basketball|tennis|badminton|sport|sports|swimming|running|cycling|taekwondo|martial arts)\\b",
+      "responses": [
+        "Sports can be social as well as challenging. Do you participate yourself?",
+        "Do you prefer playing a sport to watching it?"
+      ],
+      "yes": "What do you enjoy most about participating?",
+      "no": "Do you enjoy watching it instead?",
+      "unsure": "That's understandable. Sport can involve training, games, teamwork and personal skills.",
+      "detail": "Sport can involve training, games, teamwork and personal skills.",
+      "gambit": "Do you follow or play any sports?"
+    },
+    {
+      "id": "music",
+      "parent": "hobbies",
+      "pattern": "\\b(?:music|song|songs|concert|guitar|piano|singing|album|jazz)\\b",
+      "responses": [
+        "Music can change the mood of a day. Do you listen to it often?",
+        "Musical tastes are personal. Do you have a favorite genre?"
+      ],
+      "yes": "What would you recommend someone listen to?",
+      "no": "Is there another kind of sound or activity you prefer?",
+      "unsure": "That's understandable. Music can be enjoyed through listening, playing and discovering new styles.",
+      "detail": "Music can be enjoyed through listening, playing and discovering new styles.",
+      "gambit": "What sort of music do you enjoy?"
+    },
+    {
+      "id": "films",
+      "parent": "hobbies",
+      "pattern": "\\b(?:movie|movies|film|films|cinema|television|series)\\b",
+      "responses": [
+        "Films can take us into different worlds. Do you have a favorite genre?",
+        "A story can stay with us long after the credits. Do you watch films often?"
+      ],
+      "yes": "What makes that kind of story appealing?",
+      "no": "Do you prefer books or another way of experiencing stories?",
+      "unsure": "That's understandable. Films combine storytelling, performances, sound and visual design.",
+      "detail": "Films combine storytelling, performances, sound and visual design.",
+      "gambit": "Have you found an interesting film recently?"
+    },
+    {
+      "id": "reading",
+      "parent": "hobbies",
+      "pattern": "\\b(?:book|books|novel|reading|fiction|library)\\b",
+      "responses": [
+        "Books are a way to explore unfamiliar ideas. Do you read regularly?",
+        "Do you prefer stories to nonfiction?"
+      ],
+      "yes": "What kind of writing keeps you interested?",
+      "no": "Is there another way you like to discover ideas?",
+      "unsure": "That's understandable. Different genres explore character, information, imagination or argument.",
+      "detail": "Different genres explore character, information, imagination or argument.",
+      "gambit": "What do you like to read?"
+    },
+    {
+      "id": "food",
+      "parent": null,
+      "pattern": "\\b(?:food|meal|dinner|lunch|breakfast|restaurant|cooking|recipe)\\b",
+      "responses": [
+        "Food is often tied to memories and places. Do you enjoy cooking?",
+        "Preparing meals can be creative. Do you like trying new dishes?"
+      ],
+      "yes": "What dish would you most enjoy making?",
+      "no": "What sort of food do you enjoy eating instead?",
+      "unsure": "That's understandable. Cooking involves ingredients, techniques and personal tastes.",
+      "detail": "Cooking involves ingredients, techniques and personal tastes.",
+      "gambit": "Is there a dish you enjoy?"
+    },
+    {
+      "id": "travel",
+      "parent": null,
+      "pattern": "\\b(?:travel|holiday|vacation|trip|airport|flight|journey|tourism)\\b",
+      "responses": [
+        "Travel can be an adventure or a rest. Do you enjoy exploring unfamiliar places?",
+        "Do you like planning journeys in advance?"
+      ],
+      "yes": "What would make a trip memorable for you?",
+      "no": "What kind of setting feels comfortable to you?",
+      "unsure": "That's understandable. Travel involves destinations, transport, budget and differing interests.",
+      "detail": "Travel involves destinations, transport, budget and differing interests.",
+      "gambit": "Is there somewhere you would like to visit?"
+    },
+    {
+      "id": "technology",
+      "parent": null,
+      "pattern": "\\b(?:computer|computers|technology|software|programming|coding|robot|robots|artificial intelligence|chatbot)\\b",
+      "responses": [
+        "Technology changes how we solve problems. Do you enjoy making things with it?",
+        "Do you find the workings of technology interesting?"
+      ],
+      "yes": "What project have you enjoyed working on?",
+      "no": "Which aspect of technology is useful to you nonetheless?",
+      "unsure": "That's understandable. Computing combines hardware, software, logic and human design choices.",
+      "detail": "Computing combines hardware, software, logic and human design choices.",
+      "gambit": "What technology interests you?"
+    },
+    {
+      "id": "science",
+      "parent": null,
+      "pattern": "\\b(?:science|physics|chemistry|biology|astronomy|experiment|research)\\b",
+      "responses": [
+        "Science is a way of asking testable questions. Do you have a favorite scientific subject?",
+        "Do experiments appeal to you more than theory?"
+      ],
+      "yes": "What question would you like to investigate?",
+      "no": "Is there a practical question you're curious about?",
+      "unsure": "That's understandable. Scientific explanations depend on evidence, prediction and revision.",
+      "detail": "Scientific explanations depend on evidence, prediction and revision.",
+      "gambit": "What scientific idea fascinates you?"
+    },
+    {
+      "id": "space",
+      "parent": "science",
+      "pattern": "\\b(?:planet|planets|space|universe|galaxy|astronaut|moon|stars)\\b",
+      "responses": [
+        "Space raises fascinating questions about scale and distance. Would you like to explore it?",
+        "Do you find the possibility of life elsewhere interesting?"
+      ],
+      "yes": "What would you most want to find out?",
+      "no": "Which aspect of life on Earth interests you more?",
+      "unsure": "That's understandable. Astronomy studies planets, stars, galaxies and the universe with observation and theory.",
+      "detail": "Astronomy studies planets, stars, galaxies and the universe with observation and theory.",
+      "gambit": "What fascinates you about space?"
+    },
+    {
+      "id": "animals",
+      "parent": null,
+      "pattern": "\\b(?:pet|pets|dog|dogs|cat|cats|animal|animals|wildlife|dinosaur)\\b",
+      "responses": [
+        "Animals have very different ways of living. Do you have a favorite animal?",
+        "Do you enjoy spending time with animals?"
+      ],
+      "yes": "What do you like about them?",
+      "no": "Is there an animal you're curious to learn about?",
+      "unsure": "That's understandable. Animals differ in behavior, habitat, diet and domestication.",
+      "detail": "Animals differ in behavior, habitat, diet and domestication.",
+      "gambit": "Do you have a favorite animal?"
+    },
+    {
+      "id": "art",
+      "parent": "hobbies",
+      "pattern": "\\b(?:art|painting|drawing|illustration|sculpture|photography|design)\\b",
+      "responses": [
+        "Art gives people many ways to express an idea. Do you make art yourself?",
+        "Do you prefer creating images to looking at them?"
+      ],
+      "yes": "What style or medium appeals to you?",
+      "no": "What kind of artwork catches your attention?",
+      "unsure": "That's understandable. Visual art communicates through form, composition, color and texture.",
+      "detail": "Visual art communicates through form, composition, color and texture.",
+      "gambit": "What kind of art appeals to you?"
+    },
+    {
+      "id": "weather",
+      "parent": null,
+      "pattern": "\\b(?:weather|rain|sunshine|storm|cloudy|sunny|temperature)\\b",
+      "responses": [
+        "Weather can influence plans and mood. Do you enjoy rainy days?",
+        "Do you prefer warmer weather?"
+      ],
+      "yes": "What do you like about that weather?",
+      "no": "What kind of weather suits you better?",
+      "unsure": "That's understandable. I cannot check live forecasts offline, but can discuss weather generally.",
+      "detail": "I cannot check live forecasts offline, but can discuss weather generally.",
+      "gambit": "Do you prefer sunny or rainy days?"
+    },
+    {
+      "id": "learning",
+      "parent": null,
+      "pattern": "\\b(?:learn|learning|school|study|studying|class|lesson|exam|education)\\b",
+      "responses": [
+        "Learning can be rewarding when an idea clicks. Do you enjoy learning new skills?",
+        "Do you prefer learning by doing?"
+      ],
+      "yes": "What would you like to learn next?",
+      "no": "What makes learning difficult or unappealing?",
+      "unsure": "That's understandable. Learning often benefits from practice, feedback and well-paced explanations.",
+      "detail": "Learning often benefits from practice, feedback and well-paced explanations.",
+      "gambit": "What would you like to learn?"
+    },
+    {
+      "id": "games",
+      "parent": "hobbies",
+      "pattern": "\\b(?:game|games|gaming|chess|puzzle|puzzles|board game)\\b",
+      "responses": [
+        "Games can be relaxing or challenging. Do you enjoy strategy games?",
+        "Do you prefer playing with other people?"
+      ],
+      "yes": "Which game would you recommend?",
+      "no": "What other kind of game do you like?",
+      "unsure": "That's understandable. Games involve rules, choices, goals and sometimes chance.",
+      "detail": "Games involve rules, choices, goals and sometimes chance.",
+      "gambit": "What kinds of games do you enjoy?"
+    },
+    {
+      "id": "nature",
+      "parent": null,
+      "pattern": "\\b(?:nature|forest|garden|gardening|mountain|hiking|beach|plants)\\b",
+      "responses": [
+        "Being outdoors can be a welcome change of pace. Do you enjoy time in nature?",
+        "Do you prefer quiet natural places?"
+      ],
+      "yes": "What sort of place do you like most?",
+      "no": "What kind of environment appeals to you instead?",
+      "unsure": "That's understandable. Natural places vary in landscape, climate and ecology.",
+      "detail": "Natural places vary in landscape, climate and ecology.",
+      "gambit": "Do you enjoy being outdoors?"
+    },
+    {
+      "id": "history",
+      "parent": null,
+      "pattern": "\\b(?:history|historical|ancient|museum|archaeology)\\b",
+      "responses": [
+        "History connects events with the people who lived through them. Do you enjoy exploring the past?",
+        "Do you find ancient civilizations interesting?"
+      ],
+      "yes": "Which period would you like to explore?",
+      "no": "What subjects interest you more?",
+      "unsure": "That's understandable. History examines surviving evidence, interpretation and chronology.",
+      "detail": "History examines surviving evidence, interpretation and chronology.",
+      "gambit": "Is there an era of history that interests you?"
+    },
+    {
+      "id": "transport",
+      "parent": null,
+      "pattern": "\\b(?:car|cars|train|trains|plane|planes|vehicle|motorcycle|transport)\\b",
+      "responses": [
+        "Transport combines practical needs and engineering. Do you enjoy learning how vehicles work?",
+        "Do you prefer driving to taking public transport?"
+      ],
+      "yes": "What sort of vehicle interests you?",
+      "no": "What is your preferred way to get around?",
+      "unsure": "That's understandable. Transport systems balance distance, speed, cost and accessibility.",
+      "detail": "Transport systems balance distance, speed, cost and accessibility.",
+      "gambit": "What's your favorite way to travel?"
+    },
+    {
+      "id": "friends",
+      "parent": null,
+      "pattern": "\\b(?:friends|friendship|socializing|meeting people)\\b",
+      "responses": [
+        "Friendships can mean very different things to people. Do you enjoy meeting new people?",
+        "Do you find it easy to stay in touch with friends?"
+      ],
+      "yes": "What do you value most in a friendship?",
+      "no": "Do you prefer a smaller circle of close friends?",
+      "unsure": "That's understandable. Relationships involve communication, boundaries and mutual care.",
+      "detail": "Relationships involve communication, boundaries and mutual care.",
+      "gambit": "What do you value in a friendship?"
+    },
+    {
+      "id": "work",
+      "parent": null,
+      "pattern": "\\b(?:work|job|career|office|colleague|project)\\b",
+      "responses": [
+        "Work can involve both challenges and satisfaction. Do you enjoy your current projects?",
+        "Do you like working on your own?"
+      ],
+      "yes": "Which part do you find most rewarding?",
+      "no": "What would you change if you could?",
+      "unsure": "That's understandable. Work can involve skills, purpose, collaboration and practical constraints.",
+      "detail": "Work can involve skills, purpose, collaboration and practical constraints.",
+      "gambit": "What kind of work or projects interest you?"
+    }
+  ],
+  "tools": {
+    "hammer": "A hammer is commonly used to drive nails or tap objects into position.",
+    "screwdriver": "A screwdriver turns screws to tighten or loosen them.",
+    "spanner": "A spanner turns nuts and bolts.",
+    "wrench": "A wrench turns nuts and bolts.",
+    "scissors": "Scissors cut paper, fabric and similar materials.",
+    "knife": "A kitchen knife cuts and chops food.",
+    "fork": "A fork helps pick up or hold food.",
+    "spoon": "A spoon scoops and stirs food or liquids.",
+    "cup": "A cup holds drinks.",
+    "umbrella": "An umbrella shelters you from rain or bright sun.",
+    "taxi": "A taxi takes passengers from one location to another for a fare.",
+    "bicycle": "A bicycle is used for transport or exercise.",
+    "ruler": "A ruler measures length and helps draw straight lines.",
+    "thermometer": "A thermometer measures temperature.",
+    "clock": "A clock tells the time.",
+    "calendar": "A calendar organizes dates.",
+    "key": "A key can open a matching lock.",
+    "pen": "A pen writes with ink.",
+    "pencil": "A pencil writes or draws with erasable graphite.",
+    "eraser": "An eraser removes pencil marks.",
+    "paintbrush": "A paintbrush applies paint.",
+    "comb": "A comb arranges or untangles hair.",
+    "toothbrush": "A toothbrush cleans teeth.",
+    "towel": "A towel absorbs water to dry things.",
+    "bucket": "A bucket carries or holds liquid and other materials.",
+    "ladder": "A ladder helps reach higher places.",
+    "shovel": "A shovel digs and moves loose material.",
+    "saw": "A saw cuts materials such as wood.",
+    "broom": "A broom sweeps loose dirt from a floor.",
+    "vacuum cleaner": "A vacuum cleaner collects dust and loose debris.",
+    "refrigerator": "A refrigerator keeps food cool.",
+    "freezer": "A freezer keeps suitable items frozen.",
+    "oven": "An oven heats food for baking or roasting.",
+    "toaster": "A toaster browns slices of bread.",
+    "kettle": "A kettle heats water.",
+    "microscope": "A microscope magnifies tiny objects.",
+    "telescope": "A telescope helps observe distant objects.",
+    "camera": "A camera captures photographs or video.",
+    "map": "A map represents places and helps with navigation.",
+    "compass": "A compass indicates direction.",
+    "flashlight": "A flashlight provides portable light.",
+    "torch": "A torch can provide portable light.",
+    "calculator": "A calculator performs arithmetic.",
+    "stapler": "A stapler fastens sheets of paper.",
+    "glue": "Glue joins surfaces.",
+    "tape measure": "A tape measure measures distance or dimensions.",
+    "watering can": "A watering can distributes water to plants.",
+    "colander": "A colander drains liquid from food.",
+    "whisk": "A whisk mixes ingredients or incorporates air.",
+    "sieve": "A sieve separates particles by size.",
+    "sponge": "A sponge absorbs liquid and helps clean surfaces."
+  },
+  "procedures": {
+    "tea": "Heat water, put tea leaves or a tea bag in a cup, pour the water over them, steep, then remove the leaves or bag. Add milk or sugar if you like.",
+    "toast": "Place bread in a toaster, select a browning setting, and toast it until golden; remove it carefully.",
+    "coffee": "Combine ground coffee with hot water using a suitable brewing method; filter or separate the grounds before serving.",
+    "sandwich": "Choose bread, add a filling, assemble the slices, and cut if desired.",
+    "salad": "Wash suitable vegetables, chop them, combine in a bowl and add dressing.",
+    "lemonade": "Mix lemon juice, water and sugar to taste; stir and chill.",
+    "rice": "Rinse rice if appropriate, add the recommended amount of water, bring to a gentle simmer and cook covered until tender.",
+    "pasta": "Bring water to a boil, add pasta, cook according to the packet and drain."
+  },
+  "colors": {
+    "bread": "Bread is often golden brown outside and pale inside, though it varies.",
+    "grass": "Grass is typically green.",
+    "snow": "Snow usually looks white.",
+    "coal": "Coal is typically black.",
+    "banana": "A ripe banana is typically yellow.",
+    "carrot": "Carrots are commonly orange, though other colors exist.",
+    "milk": "Milk is typically white.",
+    "sky": "The clear daytime sky often looks blue.",
+    "lemon": "A ripe lemon is usually yellow.",
+    "tomato": "A ripe tomato is commonly red.",
+    "orange": "A ripe orange is typically orange."
+  },
+  "transforms": {
+    "bake dough": "Usually bread, pastry or another baked product, depending on the dough.",
+    "freeze water": "Ice.",
+    "heat ice": "Liquid water if it melts.",
+    "boil water": "Water vapor is produced as it boils.",
+    "mix red and yellow paint": "Usually orange.",
+    "toast bread": "Toast.",
+    "crack an egg": "The shell breaks and releases the contents.",
+    "plant a seed": "Under suitable conditions it may germinate and grow."
+  },
+  "sizeOrder": [
+    "grain of sand",
+    "ant",
+    "grape",
+    "mouse",
+    "lemon",
+    "apple",
+    "grapefruit",
+    "rat",
+    "rabbit",
+    "cat",
+    "dog",
+    "anteater",
+    "goat",
+    "sheep",
+    "wolf",
+    "human",
+    "horse",
+    "cow",
+    "giraffe",
+    "hippopotamus",
+    "elephant",
+    "blue whale"
+  ],
+  "ambiguities": {
+    "bank": "Do you mean a financial institution or the side of a river?",
+    "bat": "Do you mean the animal or a piece of sporting equipment?",
+    "crane": "Do you mean the bird or a lifting machine?",
+    "spring": "Do you mean the season, a coil or a water source?",
+    "seal": "Do you mean the marine animal or something used to close an opening?",
+    "bass": "Do you mean the fish or the low musical register?",
+    "date": "Do you mean a calendar date, fruit or a social meeting?",
+    "match": "Do you mean a contest, a matchstick or a similarity?",
+    "light": "Do you mean illumination, a low weight or a pale color?"
+  }
+}

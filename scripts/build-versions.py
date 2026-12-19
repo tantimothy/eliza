@@ -17,7 +17,7 @@ out.append('''
 const spaces=new Map();
 function get(id){
  const info=manifest.find(v=>v.id===id);if(!info)throw Error('Unknown ELIZA version '+id);
- if(id==='5')return {info,space:root};
+ if(id==='5'||id==='6')return {info,space:root};
  if(!spaces.has(id)){const space={ELIZA_WORDNET:root.ELIZA_WORDNET,ELIZA_WIKIDATA:root.ELIZA_WIKIDATA,ELIZA_CMUDICT:root.ELIZA_CMUDICT};spaces.set(id,loaders[id](space,undefined));}
  return {info,space:spaces.get(id)};
 }
@@ -34,3 +34,6 @@ const api={manifest,get,create,makeChat};root.ElizaVersions=api;if(typeof module
 ''')
 (ROOT/'dist/versions.js').write_text('\n'.join(out),encoding='utf-8')
 print('Bundled',len(manifest),'version profiles')
+
+cases=json.loads((ROOT/'tests/loebner-cases.json').read_text())
+(ROOT/'dist/benchmark-cases.js').write_text('(function(root){const cases='+json.dumps(cases,ensure_ascii=False,separators=(',',':')).replace('</script','<\\/script')+';root.ElizaBenchmarkCases=cases;if(typeof module!=="undefined")module.exports=cases;})(typeof window!=="undefined"?window:globalThis);\n',encoding='utf-8')

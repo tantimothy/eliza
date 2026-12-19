@@ -90,9 +90,22 @@
   {
     "id": "5",
     "title": "Symbolic workspace",
-    "revision": "current",
+    "revision": "b6a4c1808d664543ef7d39ae2b1a18585e00e0a3 (unchanged base engine)",
     "sources": [],
     "constructor": "AdvancedEliza",
+    "modes": [
+      "reflection",
+      "curious",
+      "logic"
+    ],
+    "knowledge": true
+  },
+  {
+    "id": "6",
+    "title": "Conversational engine",
+    "revision": "current",
+    "sources": [],
+    "constructor": "ConversationalEliza",
     "modes": [
       "reflection",
       "curious",

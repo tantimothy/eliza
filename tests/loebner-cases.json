@@ -1,0 +1,740 @@
+[
+  {
+    "id": "11-name",
+    "category": "memory",
+    "source": "2011",
+    "turns": [
+      {
+        "input": "Hi, my name is Amina. What is your name?",
+        "expect": "Amina.*ELIZA"
+      },
+      {
+        "input": "What name did I give you?",
+        "expect": "Amina"
+      }
+    ]
+  },
+  {
+    "id": "11-size",
+    "category": "commonsense",
+    "source": "2011",
+    "turns": [
+      {
+        "input": "Which is bigger, a mouse or an elephant?",
+        "expect": "elephant"
+      }
+    ]
+  },
+  {
+    "id": "11-month",
+    "category": "time",
+    "source": "2011",
+    "turns": [
+      {
+        "input": "Which month are we in?",
+        "expect": "{month}"
+      }
+    ]
+  },
+  {
+    "id": "11-age",
+    "category": "reasoning",
+    "source": "2011",
+    "turns": [
+      {
+        "input": "Maya is older than Leo and Leo is older than Noor. Who is youngest?",
+        "expect": "Noor"
+      }
+    ]
+  },
+  {
+    "id": "11-day",
+    "category": "time",
+    "source": "2011",
+    "turns": [
+      {
+        "input": "What day is tomorrow?",
+        "expect": "{tomorrow}"
+      }
+    ]
+  },
+  {
+    "id": "11-food",
+    "category": "persona",
+    "source": "2011",
+    "turns": [
+      {
+        "input": "What is your favorite food?",
+        "expect": "pasta|food|eat"
+      },
+      {
+        "input": "What is your favorite food?",
+        "expect": "pasta|food|eat"
+      }
+    ]
+  },
+  {
+    "id": "11-friend",
+    "category": "memory",
+    "source": "2011",
+    "turns": [
+      {
+        "input": "My friend Ravi enjoys playing tennis.",
+        "expect": "Ravi.*tennis"
+      },
+      {
+        "input": "Which friend likes tennis?",
+        "expect": "Ravi"
+      }
+    ]
+  },
+  {
+    "id": "11-identity",
+    "category": "persona",
+    "source": "2011",
+    "turns": [
+      {
+        "input": "Are you a human or a computer?",
+        "expect": "computer|chatbot|program",
+        "reject": "I am a human"
+      }
+    ]
+  },
+  {
+    "id": "11-letter",
+    "category": "language",
+    "source": "2011",
+    "turns": [
+      {
+        "input": "Which letter comes after Q?",
+        "expect": "^R\\.?$"
+      }
+    ]
+  },
+  {
+    "id": "11-tool",
+    "category": "commonsense",
+    "source": "2011",
+    "turns": [
+      {
+        "input": "What would I use a spanner for?",
+        "expect": "nuts.*bolts"
+      }
+    ]
+  },
+  {
+    "id": "11-count",
+    "category": "language",
+    "source": "2011",
+    "turns": [
+      {
+        "input": "How many letters are in pineapple?",
+        "expect": "9 letters"
+      }
+    ]
+  },
+  {
+    "id": "11-film",
+    "category": "persona",
+    "source": "2011",
+    "turns": [
+      {
+        "input": "Have you watched a movie recently?",
+        "expect": "haven.t watched|do not watch|don.t watch"
+      }
+    ]
+  },
+  {
+    "id": "11-year",
+    "category": "time",
+    "source": "2011",
+    "turns": [
+      {
+        "input": "What is next year?",
+        "expect": "{nextYear}"
+      }
+    ]
+  },
+  {
+    "id": "11-fruit",
+    "category": "persona",
+    "source": "2011",
+    "turns": [
+      {
+        "input": "What is your favorite fruit?",
+        "expect": "mango|fruit"
+      }
+    ]
+  },
+  {
+    "id": "11-coffee",
+    "category": "persona",
+    "source": "2011",
+    "turns": [
+      {
+        "input": "Do you prefer tea or coffee?",
+        "expect": "tea"
+      }
+    ]
+  },
+  {
+    "id": "11-age-self",
+    "category": "persona",
+    "source": "2011",
+    "turns": [
+      {
+        "input": "What is your age?",
+        "expect": "biological age|software|program"
+      }
+    ]
+  },
+  {
+    "id": "11-passive",
+    "category": "reasoning",
+    "source": "2011",
+    "turns": [
+      {
+        "input": "The picture was painted by Hannah. Who painted the picture?",
+        "expect": "Hannah"
+      }
+    ]
+  },
+  {
+    "id": "16-turing",
+    "category": "knowledge",
+    "source": "2016",
+    "turns": [
+      {
+        "input": "Explain the Turing test.",
+        "expect": "Turing.*judge|judge.*human"
+      }
+    ]
+  },
+  {
+    "id": "16-math",
+    "category": "reasoning",
+    "source": "2016",
+    "turns": [
+      {
+        "input": "What do you get if you multiply seven by eight?",
+        "expect": "^56\\.?$"
+      }
+    ]
+  },
+  {
+    "id": "16-causal-motion",
+    "category": "reasoning",
+    "source": "2016",
+    "turns": [
+      {
+        "input": "Omar ran faster than Tim because he was in a hurry. Who was in a hurry?",
+        "expect": "Omar"
+      }
+    ]
+  },
+  {
+    "id": "16-causal-fit",
+    "category": "reasoning",
+    "source": "2016",
+    "turns": [
+      {
+        "input": "The dog tried to fit into the crate but got stuck because it was too big. What was too big?",
+        "expect": "dog"
+      }
+    ]
+  },
+  {
+    "id": "16-duration",
+    "category": "time",
+    "source": "2016",
+    "turns": [
+      {
+        "input": "How long have we been chatting?",
+        "expect": "seconds|minutes"
+      }
+    ]
+  },
+  {
+    "id": "16-color",
+    "category": "commonsense",
+    "source": "2016",
+    "turns": [
+      {
+        "input": "What color is a ripe banana?",
+        "expect": "yellow"
+      }
+    ]
+  },
+  {
+    "id": "17-bio",
+    "category": "persona",
+    "source": "2017",
+    "turns": [
+      {
+        "input": "Tell me more about yourself.",
+        "expect": "ELIZA.*program"
+      }
+    ]
+  },
+  {
+    "id": "17-work",
+    "category": "memory",
+    "source": "2017",
+    "turns": [
+      {
+        "input": "I work as a software engineer.",
+        "expect": "engineer"
+      },
+      {
+        "input": "What is my occupation?",
+        "expect": "engineer"
+      }
+    ]
+  },
+  {
+    "id": "17-dream",
+    "category": "persona",
+    "source": "2017",
+    "turns": [
+      {
+        "input": "Do you dream?",
+        "expect": "don.t sleep|don.t dream"
+      }
+    ]
+  },
+  {
+    "id": "17-repair",
+    "category": "dialogue",
+    "source": "2017",
+    "turns": [
+      {
+        "input": "Tell me more about yourself.",
+        "expect": "ELIZA"
+      },
+      {
+        "input": "Can you rephrase that?",
+        "expect": "persona|abilities|code"
+      }
+    ]
+  },
+  {
+    "id": "17-add",
+    "category": "reasoning",
+    "source": "2017",
+    "turns": [
+      {
+        "input": "Add 12643 to 9385.",
+        "expect": "^22028\\.?$"
+      }
+    ]
+  },
+  {
+    "id": "17-tea",
+    "category": "commonsense",
+    "source": "2017",
+    "turns": [
+      {
+        "input": "How do I prepare tea?",
+        "expect": "water.*steep"
+      }
+    ]
+  },
+  {
+    "id": "17-bake",
+    "category": "commonsense",
+    "source": "2017",
+    "turns": [
+      {
+        "input": "What would you get if you bake dough?",
+        "expect": "bread|pastry"
+      }
+    ]
+  },
+  {
+    "id": "18-greeting",
+    "category": "dialogue",
+    "source": "2018",
+    "turns": [
+      {
+        "input": "Good evening.",
+        "expect": "hello|hi|good evening"
+      }
+    ]
+  },
+  {
+    "id": "18-consent",
+    "category": "persona",
+    "source": "2018",
+    "turns": [
+      {
+        "input": "May I record our conversation?",
+        "expect": "transcript|save"
+      }
+    ]
+  },
+  {
+    "id": "18-met",
+    "category": "memory",
+    "source": "2018",
+    "turns": [
+      {
+        "input": "Do you remember me?",
+        "expect": "don.t have.*remembered|not.*name"
+      }
+    ]
+  },
+  {
+    "id": "18-toast",
+    "category": "commonsense",
+    "source": "2018",
+    "turns": [
+      {
+        "input": "How can I make toast?",
+        "expect": "bread.*toast"
+      }
+    ]
+  },
+  {
+    "id": "18-languages",
+    "category": "knowledge",
+    "source": "2018",
+    "turns": [
+      {
+        "input": "What languages do you speak?",
+        "expect": "English.*Spanish"
+      }
+    ]
+  },
+  {
+    "id": "18-triangle",
+    "category": "reasoning",
+    "source": "2018",
+    "turns": [
+      {
+        "input": "What is the missing angle in a triangle with angles of 45 degrees and 75 degrees?",
+        "expect": "60 degrees"
+      }
+    ]
+  },
+  {
+    "id": "18-hands",
+    "category": "commonsense",
+    "source": "2018",
+    "turns": [
+      {
+        "input": "What would you hold when you shake hands?",
+        "expect": "hand"
+      }
+    ]
+  },
+  {
+    "id": "18-body",
+    "category": "persona",
+    "source": "2018",
+    "turns": [
+      {
+        "input": "Do you have arms?",
+        "expect": "don.t have.*body"
+      }
+    ]
+  },
+  {
+    "id": "18-artist",
+    "category": "persona",
+    "source": "2018",
+    "turns": [
+      {
+        "input": "Who is your favorite artist?",
+        "expect": "van Gogh"
+      }
+    ]
+  },
+  {
+    "id": "18-wheel",
+    "category": "commonsense",
+    "source": "2018",
+    "turns": [
+      {
+        "input": "When would I need to count how many times a wheel has rotated?",
+        "expect": "distance.*circumference"
+      }
+    ]
+  },
+  {
+    "id": "19-pi",
+    "category": "knowledge",
+    "source": "2019",
+    "turns": [
+      {
+        "input": "What is pi?",
+        "expect": "3\\.1415"
+      }
+    ]
+  },
+  {
+    "id": "19-sing",
+    "category": "dialogue",
+    "source": "2019",
+    "turns": [
+      {
+        "input": "Sing me a song.",
+        "expect": "rhyme"
+      }
+    ]
+  },
+  {
+    "id": "g-topic",
+    "category": "dialogue",
+    "source": "original",
+    "turns": [
+      {
+        "input": "I love jazz music.",
+        "expect": "music"
+      },
+      {
+        "input": "yes",
+        "expect": "recommend|listen"
+      },
+      {
+        "input": "Tell me more.",
+        "expect": "music|listening"
+      }
+    ]
+  },
+  {
+    "id": "g-topic-shift",
+    "category": "dialogue",
+    "source": "original",
+    "turns": [
+      {
+        "input": "I enjoy reading novels.",
+        "expect": "books|stories"
+      },
+      {
+        "input": "Let's talk about something else.",
+        "expect": "free time|sport|music|topic|hobby"
+      }
+    ]
+  },
+  {
+    "id": "g-episode",
+    "category": "memory",
+    "source": "original",
+    "turns": [
+      {
+        "input": "I enjoy cycling.",
+        "expect": "sport"
+      },
+      {
+        "input": "What did I say earlier?",
+        "expect": "cycling"
+      }
+    ]
+  },
+  {
+    "id": "g-ambiguity",
+    "category": "language",
+    "source": "original",
+    "turns": [
+      {
+        "input": "What does bat mean?",
+        "expect": "animal.*equipment"
+      }
+    ]
+  },
+  {
+    "id": "g-idiom",
+    "category": "language",
+    "source": "original",
+    "turns": [
+      {
+        "input": "What does spill the beans mean?",
+        "expect": "secret"
+      }
+    ]
+  },
+  {
+    "id": "g-spelling",
+    "category": "language",
+    "source": "original",
+    "turns": [
+      {
+        "input": "Whta is your name?",
+        "expect": "ELIZA"
+      }
+    ]
+  },
+  {
+    "id": "g-unknown",
+    "category": "commonsense",
+    "source": "original",
+    "turns": [
+      {
+        "input": "Which is larger, a flurb or a blarg?",
+        "expect": "don.t have a reliable comparison"
+      }
+    ]
+  },
+  {
+    "id": "g-negation",
+    "category": "dialogue",
+    "source": "original",
+    "turns": [
+      {
+        "input": "I enjoy music.",
+        "expect": "music"
+      },
+      {
+        "input": "No.",
+        "expect": "another.*prefer"
+      }
+    ]
+  },
+  {
+    "id": "g-logic",
+    "category": "reasoning",
+    "source": "original",
+    "turns": [
+      {
+        "input": "Logic: Fido is a dog.",
+        "expect": "recorded"
+      },
+      {
+        "input": "Logic: Is Fido an animal?",
+        "expect": "yes|true|animal"
+      }
+    ]
+  },
+  {
+    "id": "g-dictionary",
+    "category": "knowledge",
+    "source": "original",
+    "turns": [
+      {
+        "input": "Define epistemology.",
+        "expect": "knowledge"
+      }
+    ]
+  },
+  {
+    "id": "g-plan",
+    "category": "reasoning",
+    "source": "original",
+    "turns": [
+      {
+        "input": "Plan: cook a meal",
+        "expect": "serve meal"
+      }
+    ]
+  },
+  {
+    "id": "g-synonyms",
+    "category": "knowledge",
+    "source": "original",
+    "turns": [
+      {
+        "input": "Synonyms for happy",
+        "expect": "glad|felicitous|happy"
+      }
+    ]
+  },
+  {
+    "id": "g-color",
+    "category": "commonsense",
+    "source": "original",
+    "turns": [
+      {
+        "input": "What color is snow?",
+        "expect": "white"
+      }
+    ]
+  },
+  {
+    "id": "g-procedure",
+    "category": "commonsense",
+    "source": "original",
+    "turns": [
+      {
+        "input": "How do I make a sandwich?",
+        "expect": "bread.*filling"
+      }
+    ]
+  },
+  {
+    "id": "g-math",
+    "category": "reasoning",
+    "source": "original",
+    "turns": [
+      {
+        "input": "Subtract 7 from 25.",
+        "expect": "^18\\.?$"
+      }
+    ]
+  },
+  {
+    "id": "g-math-zero",
+    "category": "reasoning",
+    "source": "original",
+    "turns": [
+      {
+        "input": "Divide 10 by 0.",
+        "expect": "undefined"
+      }
+    ]
+  },
+  {
+    "id": "g-alphabet",
+    "category": "language",
+    "source": "original",
+    "turns": [
+      {
+        "input": "Which letter comes before A?",
+        "expect": "no such letter"
+      }
+    ]
+  },
+  {
+    "id": "g-apology",
+    "category": "dialogue",
+    "source": "original",
+    "turns": [
+      {
+        "input": "You misunderstood.",
+        "expect": "correct|detail"
+      }
+    ]
+  },
+  {
+    "id": "g-privacy",
+    "category": "persona",
+    "source": "original",
+    "turns": [
+      {
+        "input": "Are you online?",
+        "expect": "local.*Internet|local.*remote"
+      }
+    ]
+  },
+  {
+    "id": "g-identity",
+    "category": "persona",
+    "source": "original",
+    "turns": [
+      {
+        "input": "Are you conscious?",
+        "expect": "don.t experience|no consciousness"
+      }
+    ]
+  },
+  {
+    "id": "g-echo-risk",
+    "category": "dialogue",
+    "source": "original",
+    "turns": [
+      {
+        "input": "I feel sad about work.",
+        "expect": "feel|sad|hard|pain|hurt|upset|difficult"
+      }
+    ]
+  }
+]

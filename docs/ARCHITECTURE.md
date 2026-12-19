@@ -11,9 +11,10 @@ ELIZA is a family of deterministic symbolic dialogue programs. It is not a train
 | 3.0 Grammar & logic | AdvancedEliza | Parts of speech, morphology, clauses, tense/aspect and bounded knowledge inference | versions/sources/ |
 | 4.0 Offline knowledge | AdvancedEliza | WordNet, CMU pronunciation, geography and elemental lookup | versions/sources/ |
 | 4.1 Modular rules | AdvancedEliza | Equivalent 4.x behavior with editable JSON rule files | versions/v4-1/ |
-| 5.0 Symbolic workspace | Current AdvancedEliza | Horn interpreter, event semantics, planning, constraints, local documents, extra reference data | engine/ |
+| 5.0 Symbolic workspace | AdvancedEliza | Horn interpreter, event semantics, planning, constraints, local documents, extra reference data | engine/ |
+| 6.0 Conversational engine | ConversationalEliza | Topic hierarchy, rejoinders, persona and everyday reasoning with offline benchmark | engine/dialogue.js |
 
-The historical JavaScript sources are taken from the original project revisions in versions/manifest.json; 4.1 is the actual GitHub revision. build-versions.py wraps each edition in its own namespace so names such as ElizaLanguage do not overwrite other editions. The wrapper gives 4.x the same read-only dictionary data used in the original build. The UI uses one independent engine instance and transcript per edition. 4.1 is principally an architectural refactor, so its responses are expected to resemble 4.0. The shared interface is modern; the engines are the historical code, not six copies of the latest engine with feature flags.
+The historical JavaScript sources are taken from the original project revisions in versions/manifest.json; 4.1 is the actual GitHub revision. build-versions.py wraps each edition in its own namespace so names such as ElizaLanguage do not overwrite other editions. The wrapper gives 4.x the same read-only dictionary data used in the original build. The UI uses one independent engine instance and transcript per edition. 4.1 is principally an architectural refactor, so its responses are expected to resemble 4.0. The shared interface is modern; the engines are the historical code, not copies of the latest engine with feature flags. 5 and 6 share the unchanged advanced base; 6 uses a separate subclass.
 
 ## Processing pipeline in 5.0
 
@@ -120,10 +121,14 @@ Each version's engine owns its own memory and transcript. Switching versions res
 - No guarantee that an imported fact or user statement is true. Data and rules can be incomplete, dated, contradictory or erroneous.
 - No generic understanding of arbitrary documents, causal certainty, unrestricted planning, full translation or advanced mathematical algebra.
 - The runtime does not execute arbitrary code in taught rules, and the supported algorithms have search/storage limits.
-- Earlier editions intentionally retain earlier behavior. Edit current rules and engine source to improve 5.0; archive a new immutable version when making another release. Keep the safety gate, dataset provenance, tests and no-network runtime design.
+- Earlier editions intentionally retain earlier behavior. Edit the new dialogue rules and engine source to improve 6.0; archive a new immutable version when making another release. Keep the safety gate, dataset provenance, tests and no-network runtime design.
 
 See the [local build guide](BUILD.md) and [rule authoring guide](../rules/README.md).
 
 ## Execution visualization
 
 ELIZA 5 records actual per-turn checkpoints, elapsed local time, selected rule, changes in memory collections and retained candidate priorities. The expandable trace also shows grammar and proof evidence when produced. Historical versions preserve their original trace capabilities; no synthetic checkpoints are invented.
+
+## ELIZA 6 conversational layer
+
+The seventh edition subclasses ELIZA 5 without modifying its engine. See [ELIZA 6 design](ELIZA6.md) for the dialogue routing order, profile/episode memory, topic hierarchy, mathematical/common-sense rules, and trace. See [Loebner-inspired regression](BENCHMARK.md) for the cross-edition benchmark.

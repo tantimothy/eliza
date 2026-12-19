@@ -54,3 +54,7 @@ JSON contains the editable data and selected policies. General algorithms, arith
 - [inference.json](inference.json) — safe, finite Horn clauses and inference limits. Variables start with '?'.
 - [semantics.json](semantics.json) — semantic frames, inflected verbs, role grammar and event limits.
 - [cognition.json](cognition.json) — defaults and exceptions, causal hypotheses, planning action schemas, idioms and phrase translation.
+
+## ELIZA 6 dialogue rules
+
+Edit [dialogue.json](dialogue.json) for the new conversational rules, persona, topic hierarchy, rejoinders, gambits and everyday knowledge. Rebuild as usual. See [ELIZA 6 architecture](../docs/ELIZA6.md) for the payload schema and policy order.

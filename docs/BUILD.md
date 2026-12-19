@@ -45,7 +45,7 @@ Git, Python and Node must be on PATH (for Windows, the Python launcher can be us
 
 ## Offline operation
 
-After the connected build, copy **dist/eliza-offline.html** to another folder or machine and open it. The file contains all six engines, rule packs and reference data. No server is required. The optional local speech feature depends on your browser and OS supplying a local English voice.
+After the connected build, copy **dist/eliza-offline.html** to another folder or machine and open it. The file contains all seven engines, rule packs and reference data. No server is required. The optional local speech feature depends on your browser and OS supplying a local English voice.
 
 For a multi-file, developer-friendly build, open dist/index.html or serve the directory on loopback:
 
@@ -84,8 +84,8 @@ The connected build downloads the reference archives only when missing. The Git 
 
 ## Edit a rule or code
 
-- Edit rules/*.json for ELIZA 5. See [rule authoring](../rules/README.md).
-- Edit engine/*.js for ELIZA 5 algorithms.
+- Edit rules/*.json for the shared ELIZA 5 base or rules/dialogue.json for ELIZA 6. See [rule authoring](../rules/README.md).
+- Edit engine/*.js for shared ELIZA 5 algorithms, or engine/dialogue.js for ELIZA 6-specific behavior.
 - Edit dist/index.html for the shared browser UI.
 - Do not change versions/sources/ or versions/v4-1/ during normal development: those files are immutable historical versions.
 
@@ -112,4 +112,6 @@ Each edition keeps its own engine, transcript and working state in memory while 
 - **Blank page opening index.html:** build all packs, then open the standalone file or serve dist/ on loopback.
 - **Changes have no effect:** edit the canonical rules/ or engine/ source, rebuild, then reload.
 - **Speech unavailable:** ELIZA intentionally refuses to select remote speech voices.
-- **Out of date version:** query-string `?version=1`, `?version=2`, `?version=3`, `?version=4`, `?version=4.1`, or `?version=5` opens a specific edition. The sidebar or mobile version chooser switches editions without discarding the open chats.
+- **Out of date version:** query-string `?version=1`, `?version=2`, `?version=3`, `?version=4`, `?version=4.1`, `?version=5`, or `?version=6` opens a specific edition. The sidebar or mobile version chooser switches editions without discarding the open chats.
+
+The default chat is ELIZA 6. Use the version selector to return to ELIZA 5 or earlier. In addition to the normal test suite, run `node tests/loebner.test.cjs` for an offline comparison across all seven editions. Edit `rules/dialogue.json` and `engine/dialogue.js` for ELIZA 6-specific changes; rebuild afterward. See [ELIZA 6](ELIZA6.md) and [benchmark methodology](BENCHMARK.md).

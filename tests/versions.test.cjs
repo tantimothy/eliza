@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
-require('../dist/advanced.js');
+require('../dist/advanced.js');require('../dist/dialogue.js');
 const V=require('../dist/versions.js');
-assert.deepEqual(V.manifest.map(x=>x.id),['1','2','3','4','4.1','5']);
+assert.deepEqual(V.manifest.map(x=>x.id),['1','2','3','4','4.1','5','6']);
 const chats=Object.fromEntries(V.manifest.map(x=>[x.id,V.makeChat(x.id,x.id==='1'?'classic':x.id==='2'?'reflection':'logic')]));
 assert.match(chats['1'].engine.reply('I feel sad.'),/What makes you feel/);
 assert.equal(chats['1'].engine.snapshot,undefined);
@@ -19,4 +19,4 @@ for(const id of ['3','4','4.1'])assert.equal(chats[id].engine.logic.query(chats[
 chats['5'].history.push({role:'You',message:'test'});assert.equal(chats['4'].history.length,0);
 assert.notEqual(chats['4'].space,chats['4.1'].space);
 assert.notEqual(chats['4'].engine.constructor,chats['5'].engine.constructor);
-console.log('PASS: all six historical/current version factories, capability boundaries, separate facts and transcripts');
+console.log('PASS: all seven historical/current version factories, capability boundaries, separate facts and transcripts');

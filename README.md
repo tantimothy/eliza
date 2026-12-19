@@ -1,4 +1,4 @@
-# ELIZA 5 — Offline symbolic conversation laboratory
+# ELIZA 6 — Offline symbolic conversation laboratory
 
 A from-scratch ELIZA-inspired chatbot, expanded with deterministic natural-language grammar, dialogue memory, explicit symbolic logic and offline reference data. No LLM, embeddings, neural networks, inference service or API keys. This is an experiment, not a therapist or authoritative fact-checker.
 
@@ -16,7 +16,7 @@ Open **dist/eliza-offline.html** in a modern browser. After initial data downloa
 - [How ELIZA works: architecture, processing pipeline, inference, memory and versions](docs/ARCHITECTURE.md)
 - [Editable rule guide](rules/README.md)
 
-All six editions (Classic 1.0, 2.0, 3.0, 4.0, 4.1 and 5.0) are independently selectable chats, backed by their actual engines rather than merely different personalities. The conversation style selector applies to the active edition. Each retains separate transcript and memory.
+All seven editions (Classic 1.0, 2.0, 3.0, 4.0, 4.1, 5.0 and 6.0) are independently selectable chats, backed by their actual engines rather than merely different personalities. The conversation style selector applies to the active edition. Each retains separate transcript and memory.
 
 ## Architecture and editable rules
 
@@ -90,7 +90,7 @@ The multilingual pack has 4,500 aligned Princeton WordNet senses each for Spanis
 
 ## Per-response execution visualization
 
-Every generated ELIZA 5 chat reply includes an **Execution trace** strip, showing the selected
+Every generated ELIZA 5 or 6 chat reply includes an **Execution trace** strip, showing the selected
 rule, recorded checkpoint count and elapsed time. Expand it to inspect the actual
 processing path, grammar and tokens, classic pattern captures/reflections, memory
 collection changes, available proof steps and retained ranked response alternatives.
@@ -99,7 +99,7 @@ omitted. Candidate priorities are heuristic rule weights after repetition penalt
 not probabilities or confidence levels. Timing is measured locally and includes trace
 collection overhead; it is not a benchmark.
 
-The visualization is on by default; older editions display only the historical trace information they actually recorded and can be hidden using **Show execution visualization**
+The visualization is on by default; editions before 5 display only the historical trace information they actually recorded and can be hidden using **Show execution visualization**
 in the sidebar or Memory & rules (also available on mobile). Trace records are not part
 of saved memory or transcript exports. The engine exposes the latest turn via
 `engine.trace.execution`; this contains the mode, ordered checkpoints, elapsed time and
@@ -108,3 +108,7 @@ fields. No model, network request or third-party visualization library is involv
 
 Run the trace regression test with `node tests/trace.test.cjs`. It can use an empty
 lexical fixture for these rule-focused checks before the external packs have been built.
+
+## ELIZA 6: conversational engine
+
+The default seventh chat preserves all earlier editions and adds a Loebner-inspired rule-based dialogue layer, everyday reasoning, transparent persona, topic hierarchy, memory, rejoinders, repair and comparison panel. [ELIZA 6 architecture](docs/ELIZA6.md) · [Benchmark methodology and results](docs/BENCHMARK.md) · [Build locally](docs/BUILD.md).
