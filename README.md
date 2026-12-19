@@ -10,6 +10,7 @@ Requires Python 3.9+ and, for the tests, Node.js 18+.
 python3 scripts/download-data.py
 python3 scripts/build-data.py
 python3 scripts/build-linguistic.py --download
+python3 scripts/build-multilingual.py --download
 python3 scripts/build-rules.py
 python3 scripts/build-offline.py
 node tests/engine.test.cjs
@@ -63,10 +64,12 @@ Upstream licenses are in dist/licenses/ and embedded in the stand-alone HTML. Th
 Build the second reference pack once (approximately 95 MB archive download, compact index ~1 MB):
 ```sh
 python3 scripts/build-linguistic.py --download
+python3 scripts/build-multilingual.py --download
 python3 scripts/build-rules.py
 python3 scripts/build-offline.py
 node tests/symbolic-extension.test.cjs
 node tests/cognition.test.cjs
+node tests/multilingual.test.cjs
 ```
 
 - **General rule interpreter:** `Horn fact: parent(ada, ben)`, `Horn rule: knows(?x, ?y) :- parent(?x, ?y)`, `Horn query: ancestor(ada, ?who)`. Finite range-restricted Horn clauses; proofs list premises and rule IDs. No negation-as-failure or arbitrary code execution.
@@ -80,3 +83,5 @@ node tests/cognition.test.cjs
 - **Documents:** upload a .txt/.md in Memory & rules, then `Summarize document: filename.txt` or `Ask document: filename.txt; question`. Exact lexical relevance and extractive summaries, not unrestricted comprehension. A local speech voice can read the last reply if the OS exposes one.
 
 All runtime features are offline. The reference packs are preprocessed with standard Python, not trained models. Rule and knowledge data are transparent; reference relationships are not automatically assumed correct. The semantic grammar is limited to supported event forms, and planning only uses the available action schemas. The optional importers cover simple subsets of ConceptNet TSV, Wiktextract JSONL, OpenCyc KIF and DBpedia N-Triples; these large datasets are not bundled. See knowledge/README.md.
+
+The multilingual pack has 4,500 aligned Princeton WordNet senses each for Spanish, French, Indonesian and Mandarin (11,509 distinct English keys across the selected sources). Use `Translate word: dog to Spanish`; this is sense lookup, not sentence translation. The interface includes a Horn rule editor, proof viewer, local JSON import/export, individual removal of stored assertions and events, and local document tools.

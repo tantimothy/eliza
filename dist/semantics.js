@@ -17,6 +17,8 @@ function parse(raw,previous){let t=clean(raw),time=null;const tm=t.match(new Reg
 }
 function realize(e,voice='active'){const f=cfg.frames[e.verb];if(!f)return '';const time=e.time?' '+e.time:'';if(voice==='passive'){const plural=/^(?:many|several|two|three|these|those)\b/i.test(e.theme);return cap(e.theme)+' '+(e.tense==='past'?(plural?'were':'was'):(plural?'are':'is'))+' '+f.participle+(e.recipient?' to '+e.recipient:'')+' by '+e.agent+time+'.';}const verb=e.tense==='past'?f.past:f.forms[1]||e.verb;return e.agent+' '+verb+(e.recipient?' '+e.recipient:'')+' '+e.theme+time+'.';}
 function ask(raw,events){const t=clean(raw);let m,role=null,verb=null,agent=null,recipient=null,theme=null;
+ const last=events.at(-1);
+ if(last&&/^(?:who received it|when did (?:that|it) happen|what was (?:given|sent|lent|shown))$/i.test(t)){const role=/^who/i.test(t)?'recipient':/^when/i.test(t)?'time':'theme';return {text:last[role]?last[role]+'.':'That role was not specified.',proof:[{conclusion:'Most recent stored event reference',steps:[last.source,'Resolved it/that to the latest event',role]}]};}
  if((m=t.match(/^what did (.+?) receive(?: from (.+))?$/i))){recipient=m[1];agent=m[2];role='theme';verb='give';}
  else if((m=t.match(/^(what|when|who) did (.+?) (\w+)(?: (.+))?$/i))){role=m[1].toLowerCase()==='when'?'time':m[1].toLowerCase()==='who'?'recipient':'theme';agent=m[2];verb=m[3].toLowerCase();if(m[4]){if(role==='theme')recipient=m[4];else theme=m[4];}}
  else if((m=t.match(/^who (\w+) (.+)$/i))){const v=forms.find(x=>x.word===m[1].toLowerCase());if(!v)return null;role='agent';verb=v.lemma;theme=m[2];}

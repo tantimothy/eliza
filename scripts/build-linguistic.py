@@ -42,7 +42,7 @@ def build(args):
  sumo_path=obtain('Merge.kif',args.download);kif=sumo_path.read_text(encoding='latin-1')
  pairs=sorted(set(re.findall(r'^\((subclass|instance) ([A-Za-z][\w-]*) ([A-Za-z][\w-]*)\)\s*$',kif,re.M)))
  notice=kif.split('; ; The SUMO was initially developed')[0]
- data={'meta':{'verbnet':'VerbNet 3.3, University of Colorado, Karin Kipper-Schuler; distributed with permission via NLTK data','framenet':'Berkeley FrameNet 1.7, ICSI, CC BY 3.0','sumo':'SUMO; IEEE copyright 2004, source Merge.kif; license in source header','verbKeys':len(vn),'verbClasses':len(classes),'frameKeys':len(fn),'frames':len(frames),'sumoFacts':len(pairs),'sources':{k:{'url':v[0],'sha256':v[1]} for k,v in INPUTS.items()}},'verbnet':vn,'verbClasses':classes,'framenet':fn,'frames':frames,'sumo':pairs,'sumoNotice':notice,'external':[]}
+ data={'meta':{'verbnet':'VerbNet 3.3, University of Colorado, Karin Kipper-Schuler; distributed with permission via NLTK data','framenet':'Berkeley FrameNet 1.7, ICSI, CC BY 3.0','sumo':'SUMO; IEEE copyright 2004, source Merge.kif; license in source header','verbKeys':len(vn),'verbClasses':len(classes),'frameKeys':len(fn),'frames':len(frames),'sumoFacts':len(pairs),'sources':{k:{'url':v[0],'sha256':v[1]} for k,v in INPUTS.items()}},'verbnet':vn,'verbClasses':classes,'framenet':fn,'frames':frames,'sumo':pairs,'sumoNotice':notice,'verbnetNotice':(ROOT/'dist'/'licenses'/'VERBNET-LICENSE.txt').read_text(),'external':[]}
  # Explicit optional imports. Scope is bounded; keep original sources, never derive facts as certainties.
  if args.conceptnet:
   with textfile(args.conceptnet) as f:

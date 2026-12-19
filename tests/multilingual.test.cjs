@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),A=require('../dist/advanced.js'),M=require('../dist/multilingual.js');
+for(const lang of ['spanish','french','indonesian','mandarin'])assert.equal(M.meta.languages[lang],4500);
+assert.equal(M.meta.englishKeys,11509);assert(M.notices.spanish.includes('CC'));
+const e=new A('logic');
+assert.match(e.reply('Translate word: dog to Spanish'),/perro/);
+assert.match(e.reply('Translate word: river to Mandarin'),/河/);
+assert.match(e.reply('Translate word: book to French'),/livre/);
+assert.match(e.reply('Translate word: house to Indonesian'),/rumah/);
+e.reply('John gave Mary a book yesterday.');assert.equal(e.reply('Who received it?'),'Mary.');assert.equal(e.reply('When did that happen?'),'yesterday.');
+assert.match(e.reply('Semantic parse: John gave Mary a book yesterday.'),/"recipient": "Mary"/);
+e.forget('semantic-event',0);assert.equal(e.semanticEvents.length,0);
+console.log('PASS: multilingual aligned sense lookup, event followups, role inspection and removal');
