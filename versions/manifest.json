@@ -1,0 +1,103 @@
+[
+  {
+    "id": "1",
+    "title": "Classic",
+    "revision": "9ec8e25dd8c4cb99f360b31dc2dc5ec379e0922f",
+    "sources": [
+      "sources/dabfe93fc630-engine.js"
+    ],
+    "constructor": "Eliza",
+    "modes": [
+      "classic"
+    ],
+    "knowledge": false
+  },
+  {
+    "id": "2",
+    "title": "Symbolic",
+    "revision": "39bf817faf65401fc425dab99abf9f5e5f2c478e",
+    "sources": [
+      "sources/dabfe93fc630-engine.js",
+      "sources/3d081d14ad9b-symbolic.js"
+    ],
+    "constructor": "SymbolicEliza",
+    "modes": [
+      "reflection",
+      "curious"
+    ],
+    "knowledge": false
+  },
+  {
+    "id": "3",
+    "title": "Grammar & logic",
+    "revision": "00e7b9a575295e1de61f8ee29d90c36c75cf5743",
+    "sources": [
+      "sources/dabfe93fc630-engine.js",
+      "sources/3d081d14ad9b-symbolic.js",
+      "sources/8f83cb4908ba-language.js",
+      "sources/c319c9980e97-logic.js",
+      "sources/5b4453228ed4-advanced.js"
+    ],
+    "constructor": "AdvancedEliza",
+    "modes": [
+      "reflection",
+      "curious",
+      "logic"
+    ],
+    "knowledge": false
+  },
+  {
+    "id": "4",
+    "title": "Offline knowledge",
+    "revision": "16dcde191ab0a2e11197d6fec7b62193153a6c65",
+    "sources": [
+      "sources/ec0f2fe61aeb-lexicon.js",
+      "sources/dabfe93fc630-engine.js",
+      "sources/3d081d14ad9b-symbolic.js",
+      "sources/7cb688a963f2-language.js",
+      "sources/c319c9980e97-logic.js",
+      "sources/3aae8829c719-advanced.js"
+    ],
+    "constructor": "AdvancedEliza",
+    "modes": [
+      "reflection",
+      "curious",
+      "logic"
+    ],
+    "knowledge": true
+  },
+  {
+    "id": "4.1",
+    "title": "Modular rules",
+    "revision": "45dbc9fcdd7aa2dcc2e3039ed9d65429254905ef",
+    "sources": [
+      "v4-1/rules.js",
+      "v4-1/lexicon.js",
+      "v4-1/engine.js",
+      "v4-1/symbolic.js",
+      "v4-1/language.js",
+      "v4-1/logic.js",
+      "v4-1/advanced.js"
+    ],
+    "constructor": "AdvancedEliza",
+    "modes": [
+      "reflection",
+      "curious",
+      "logic"
+    ],
+    "knowledge": true
+  },
+  {
+    "id": "5",
+    "title": "Symbolic workspace",
+    "revision": "current",
+    "sources": [],
+    "constructor": "AdvancedEliza",
+    "modes": [
+      "reflection",
+      "curious",
+      "logic"
+    ],
+    "knowledge": true
+  }
+]

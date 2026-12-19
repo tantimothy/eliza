@@ -2,22 +2,21 @@
 
 A from-scratch ELIZA-inspired chatbot, expanded with deterministic natural-language grammar, dialogue memory, explicit symbolic logic and offline reference data. No LLM, embeddings, neural networks, inference service or API keys. This is an experiment, not a therapist or authoritative fact-checker.
 
-## Build and run
-
-Requires Python 3.9+ and, for the tests, Node.js 18+.
+## Build and run locally
 
 ```sh
-python3 scripts/download-data.py
-python3 scripts/build-data.py
-python3 scripts/build-linguistic.py --download
-python3 scripts/build-multilingual.py --download
-python3 scripts/build-rules.py
-python3 scripts/build-offline.py
-node tests/engine.test.cjs
-node tests/rule-data.test.cjs
+git clone https://github.com/tantimothy/eliza.git
+cd eliza
+python3 scripts/build.py
 ```
 
-The first command needs Internet access to obtain the upstream lexical data. After building, open **dist/eliza-offline.html** directly in a browser, with or without Internet access. Everything needed for dialogue, grammar, logic, dictionary and pronunciation is contained in that file. Alternatively open dist/index.html with its adjacent assets. No server needed.
+Open **dist/eliza-offline.html** in a modern browser. After initial data downloads, use `python3 scripts/build.py --offline` for a fully offline rebuild. No npm packages or API keys.
+
+- [Detailed local build instructions (macOS, Windows, Linux)](docs/BUILD.md)
+- [How ELIZA works: architecture, processing pipeline, inference, memory and versions](docs/ARCHITECTURE.md)
+- [Editable rule guide](rules/README.md)
+
+All six editions (Classic 1.0, 2.0, 3.0, 4.0, 4.1 and 5.0) are independently selectable chats, backed by their actual engines rather than merely different personalities. The conversation style selector applies to the active edition. Each retains separate transcript and memory.
 
 ## Architecture and editable rules
 
@@ -66,6 +65,7 @@ Build the second reference pack once (approximately 95 MB archive download, comp
 python3 scripts/build-linguistic.py --download
 python3 scripts/build-multilingual.py --download
 python3 scripts/build-rules.py
+python3 scripts/build-versions.py
 python3 scripts/build-offline.py
 node tests/symbolic-extension.test.cjs
 node tests/cognition.test.cjs
@@ -87,9 +87,10 @@ All runtime features are offline. The reference packs are preprocessed with stan
 The multilingual pack has 4,500 aligned Princeton WordNet senses each for Spanish, French, Indonesian and Mandarin (11,509 distinct English keys across the selected sources). Use `Translate word: dog to Spanish`; this is sense lookup, not sentence translation. The interface includes a Horn rule editor, proof viewer, local JSON import/export, individual removal of stored assertions and events, and local document tools.
 
 
+
 ## Per-response execution visualization
 
-Every generated chat reply includes an **Execution trace** strip, showing the selected
+Every generated ELIZA 5 chat reply includes an **Execution trace** strip, showing the selected
 rule, recorded checkpoint count and elapsed time. Expand it to inspect the actual
 processing path, grammar and tokens, classic pattern captures/reflections, memory
 collection changes, available proof steps and retained ranked response alternatives.
@@ -98,7 +99,7 @@ omitted. Candidate priorities are heuristic rule weights after repetition penalt
 not probabilities or confidence levels. Timing is measured locally and includes trace
 collection overhead; it is not a benchmark.
 
-The visualization is on by default and can be hidden using **Show execution visualization**
+The visualization is on by default; older editions display only the historical trace information they actually recorded and can be hidden using **Show execution visualization**
 in the sidebar or Memory & rules (also available on mobile). Trace records are not part
 of saved memory or transcript exports. The engine exposes the latest turn via
 `engine.trace.execution`; this contains the mode, ordered checkpoints, elapsed time and

@@ -2,7 +2,8 @@
 """Obtain the reference datasets once, during a connected build."""
 from pathlib import Path
 from urllib.request import urlopen, Request
-import hashlib
+import hashlib, argparse
+parser=argparse.ArgumentParser();parser.add_argument("--offline",action="store_true");args=parser.parse_args()
 CACHE=Path(__file__).resolve().parents[1]/'.data-cache'
 CACHE.mkdir(exist_ok=True)
 items=[
@@ -12,6 +13,7 @@ items=[
 for name,url,sha in items:
     out=CACHE/name
     if not out.exists():
+        if args.offline:raise SystemExit(f"Missing cached {name}; run a connected build first.")
         with urlopen(Request(url,headers={'User-Agent':'ELIZA offline data builder'}),timeout=120) as r:
             out.write_bytes(r.read())
     actual=hashlib.sha256(out.read_bytes()).hexdigest()

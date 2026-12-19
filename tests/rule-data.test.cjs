@@ -8,7 +8,7 @@ try{
  edit('commonsense',r=>r.categories.instrument.push('theremin'));
  edit('grammar',r=>r.wordGroups.joy.push('delightfulish'));
  edit('temporal',r=>{r.relations['earlier than']={alias:'before'};});
- cp.execFileSync('python3',[path.join(tmp,'scripts/build-rules.py')]);
+ cp.execFileSync(process.env.ELIZA_PYTHON||'python3',[path.join(tmp,'scripts/build-rules.py')]);
  const e=require(path.join(tmp,'dist/engine.js'));
  assert.equal(new e.Eliza('classic').reply('I collect stamps'),'Tell me about collecting stamps.');
  const lang=require(path.join(tmp,'dist/language.js'));
