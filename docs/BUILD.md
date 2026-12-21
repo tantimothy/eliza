@@ -103,7 +103,7 @@ For the complete test suite, use `python3 scripts/build.py --offline`.
 
 ## Local data and privacy
 
-Each edition keeps its own engine, transcript and working state in memory while the app is open. Optional persistent memory is stored separately for each edition using browser localStorage. Text documents are saved only if that edition's persistence checkbox is enabled. The transcript is not persisted by default; export it separately. Clearing memory or resetting a conversation affects only the selected edition. Browser storage rules for file:// URLs vary; use the loopback developer server if storage is unavailable. No data is transmitted to an inference service.
+Each edition keeps its own engine, transcript and working state in memory while the app is open. Optional persistent memory is stored separately for each edition using browser localStorage. Text documents are saved only if that edition's persistence checkbox is enabled. The transcript and its execution traces are session-only; use Save transcript to download plain text, text with execution traces, or structured JSON before closing or refreshing. Trace files can contain personal conversation details. Clearing memory or resetting a conversation affects only the selected edition. Browser storage rules for file:// URLs vary; use the loopback developer server if storage is unavailable. No data is transmitted to an inference service.
 
 ## Troubleshooting
 

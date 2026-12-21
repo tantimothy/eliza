@@ -132,3 +132,7 @@ ELIZA 5 records actual per-turn checkpoints, elapsed local time, selected rule, 
 ## ELIZA 6 conversational layer
 
 The seventh edition subclasses ELIZA 5 without modifying its engine. See [ELIZA 6 design](ELIZA6.md) for the dialogue routing order, profile/episode memory, topic hierarchy, mathematical/common-sense rules, and trace. See [Loebner-inspired regression](BENCHMARK.md) for the cross-edition benchmark.
+
+## Transcript export
+
+The shared UI snapshots the recorded trace on each assistant reply along with its message, mode and local timestamp using engine/transcript.js. Save transcript exports only the active edition’s in-memory conversation. The default text-with-traces format includes readable checkpoints, proof, rule alternatives and complete trace JSON. Structured JSON (schemaVersion 1) includes edition, mode at export, export time, and per-message role, message, mode, timestamp and trace (null if unavailable). Conversation-only text preserves the original export. Hidden/collapsed traces are included, and no engine is rerun to reconstruct a trace. The static offline build bundles this exporter; it requires no network or persistent storage.

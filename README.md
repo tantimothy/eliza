@@ -100,8 +100,7 @@ not probabilities or confidence levels. Timing is measured locally and includes 
 collection overhead; it is not a benchmark.
 
 The visualization is on by default; editions before 5 display only the historical trace information they actually recorded and can be hidden using **Show execution visualization**
-in the sidebar or Memory & rules (also available on mobile). Trace records are not part
-of saved memory or transcript exports. The engine exposes the latest turn via
+in the sidebar or Memory & rules (also available on mobile). Trace records are not part of saved memory. **Save transcript** offers a readable text + trace export, full structured JSON, or conversation-only text. Recorded traces are exported even when their visualization is hidden; no missing historical traces are invented. The engine exposes the latest turn via
 `engine.trace.execution`; this contains the mode, ordered checkpoints, elapsed time and
 changed memory collections, alongside the existing rule, grammar, proof and candidate
 fields. No model, network request or third-party visualization library is involved.
