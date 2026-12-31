@@ -6,7 +6,7 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]; CACHE=ROOT/'.data-cache'; CACH
 INPUTS={
  'verbnet3.zip':('https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/verbnet3.zip','fa0136a7699c52f0bd532dc5adc0914745aa4369a52ae1465cb11841060ec1de'),
  'framenet_v17.zip':('https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/framenet_v17.zip','22f6aad6fb799ba4dbed0440714e1118442ad7d7345351de37428581284f471c'),
- 'Merge.kif':('https://raw.githubusercontent.com/ontologyportal/sumo/master/Merge.kif','64d1b3a66af1e4437cf68a567f1c8b0ad92e19c8947f75232e7af50021ed6fcf'),
+ 'Merge.kif':('https://raw.githubusercontent.com/ontologyportal/sumo/4aa2d2a45fc3634115d7e724dcbd95e8873262a3/Merge.kif','64d1b3a66af1e4437cf68a567f1c8b0ad92e19c8947f75232e7af50021ed6fcf'),
 }
 def obtain(name,download):
  p=CACHE/name;url,sha=INPUTS[name]

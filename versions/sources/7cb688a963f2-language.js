@@ -137,5 +137,7 @@ function frame(clause){let ts=clause.tokens;const wh=ts[0]?.pos==='WH'?ts[0].wor
 function analyze(text){const tokens=tag(text);const frames=splitClauses(tokens).map(frame);let structure=frames.length>1?'complex / compound':frames[0]?.question?'interrogative':'simple';return {tokens,frames,structure,domains:[...new Set(frames.flatMap(f=>f.domains))],emotions:frames.flatMap(f=>f.affect),recognized:tokens.filter(t=>t.pos!=='PUNCT'&&t.pos!=='UNKNOWN'&&t.group!=='unknown').length,unknown:[...new Set(tokens.filter(t=>t.pos==='UNKNOWN').map(t=>t.word))]};}
 function singular(s){const w=s.toLowerCase().trim();const p=w.split(/\s+/);const last=p.at(-1);const match=(lex[last]||[]).find(e=>e.pos==='NOUN'&&e.form==='plural');if(match)p[p.length-1]=match.lemma;else if(irregularPlural[last])p[p.length-1]=irregularPlural[last];else if(/[^aeiou]ies$/.test(last))p[p.length-1]=last.slice(0,-3)+'y';else if(/(?:ches|shes|xes|zes|sses)$/.test(last))p[p.length-1]=last.slice(0,-2);else if(/[^s]s$/.test(last)&&!/(?:us|is|ous)$/.test(last))p[p.length-1]=last.slice(0,-1);return p.join(' ');}
 const stats={lemmas:new Set(Object.values(lex).flat().map(x=>x.lemma)).size,forms:Object.keys(lex).length,groups:Object.keys(groups).length};
-const api={lex,groups,tag,analyze,singular,stats};root.ElizaLanguage=api;if(typeof module!=='undefined')module.exports=api;
+// Pure preflight: exactly the tokens that would enter the external parser.
+function needsWordNet(text){return tokenize(text).some(({word:w})=>/[\p{L}\d]/u.test(w)&&!/^\d/.test(w)&&w!=='not'&&w!=='never'&&!lex[w]);}
+const api={lex,groups,tag,analyze,singular,stats,needsWordNet};root.ElizaLanguage=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
