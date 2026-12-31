@@ -111,3 +111,17 @@ lexical fixture for these rule-focused checks before the external packs have bee
 ## ELIZA 6: conversational engine
 
 The default seventh chat preserves all earlier editions and adds a Loebner-inspired rule-based dialogue layer, everyday reasoning, transparent persona, topic hierarchy, memory, rejoinders, repair and comparison panel. [ELIZA 6 architecture](docs/ELIZA6.md) · [Benchmark methodology and results](docs/BENCHMARK.md) · [Build locally](docs/BUILD.md).
+
+## Hosting the multi-file web edition
+
+The web shell starts without the five large/reference data packs. It requests a
+pack from its own relative `data/` directory only when a turn needs it. The
+synchronous rule engines remain local; a failed pack download stops the turn
+and leaves the message ready to retry. The standalone HTML still embeds every
+pack and works without any network connection.
+
+For a Git submodule, keep the large generated packs ignored and **run the build
+during deployment**. Publish the resulting `dist/` directory (including
+`dist/data/` and `dist/licenses/`) at any subfolder on your site. A Git checkout
+by itself contains the shell and the small Wikidata snapshot, not the four
+large reference packs. See [static hosting and measured transfer sizes](docs/BUILD.md#static-hosting-and-lazy-packs).
