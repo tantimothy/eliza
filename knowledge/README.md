@@ -8,7 +8,7 @@ The external reference databases are separate from the engine and handwritten ru
 - CMU Pronouncing Dictionary: downloaded and converted into dist/data/cmudict.js.
 - Wikidata: the committed snapshot in dist/data/wikidata.js.
 
-Use scripts/download-data.py and scripts/build-data.py to rebuild the large assets. Licenses and attribution are in dist/licenses/. These data are loaded locally; there are no runtime network calls.
+Use scripts/download-data.py and scripts/build-data.py to rebuild the large assets. Licenses and attribution are in dist/licenses/. The prebuilt web distribution includes compressed copies in dist/data/*.gz.bin. The browser loads them from the same static host on demand, never from an upstream knowledge service. The standalone edition embeds them and makes no network requests.
 
 ## Expanded linguistic pack
 

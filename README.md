@@ -2,7 +2,23 @@
 
 A from-scratch ELIZA-inspired chatbot, expanded with deterministic natural-language grammar, dialogue memory, explicit symbolic logic and offline reference data. No LLM, embeddings, neural networks, inference service or API keys. This is an experiment, not a therapist or authoritative fact-checker.
 
-## Build and run locally
+## Run locally (no build required)
+
+The Git repository includes a complete ready-to-serve web edition, including
+all compressed reference packs. Clone it and serve the tracked `dist/` folder
+with any static HTTP server. For example:
+
+```sh
+git clone https://github.com/tantimothy/eliza.git
+cd eliza
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+Open http://127.0.0.1:8000. Use **Download offline edition** in the app to obtain
+one self-contained HTML file, or generate it locally with
+`python3 scripts/build.py --from-packs` (no upstream downloads).
+
+## Rebuild from upstream sources (optional)
 
 ```sh
 git clone https://github.com/tantimothy/eliza.git
@@ -56,7 +72,7 @@ The system uses finite rules, bounded lexical traversal, and a limited grammar. 
 - CMU Pronouncing Dictionary: https://github.com/cmusphinx/cmudict — BSD-style notice retained. Converted to compact JS, alternate pronunciations grouped.
 - Wikidata: https://www.wikidata.org/ — CC0. Static subset, not a live query. See dist/data/wikidata.js.
 
-Upstream licenses are in dist/licenses/ and embedded in the stand-alone HTML. The generated large lexical assets and single-file offline build are not checked into this source repository; the commands above reproduce them. The source code itself has no separately selected distribution license.
+Upstream licenses are in dist/licenses/ and embedded in the stand-alone HTML. The compressed reference packs and prebuilt static web assets are checked into Git. Their uncompressed JS wrappers, upstream cache and generated single-file offline HTML remain ignored. The source code itself has no separately selected distribution license.
 
 ## ELIZA 5 — symbolic extensions
 
@@ -114,14 +130,16 @@ The default seventh chat preserves all earlier editions and adds a Loebner-inspi
 
 ## Hosting the multi-file web edition
 
-The web shell starts without the five large/reference data packs. It requests a
-pack from its own relative `data/` directory only when a turn needs it. The
-synchronous rule engines remain local; a failed pack download stops the turn
-and leaves the message ready to retry. The standalone HTML still embeds every
-pack and works without any network connection.
+The web shell starts without the five reference packs. It fetches only a needed
+pack's prebuilt gzip-compressed binary files from its own relative `data/`
+directory, then validates and decodes them via the browser's native
+`DecompressionStream`. The synchronous rules remain local; a failed download
+leaves the message ready to retry. No third-party API or CDN is required.
 
-For a Git submodule, keep the large generated packs ignored and **run the build
-during deployment**. Publish the resulting `dist/` directory (including
-`dist/data/` and `dist/licenses/`) at any subfolder on your site. A Git checkout
-by itself contains the shell and the small Wikidata snapshot, not the four
-large reference packs. See [static hosting and measured transfer sizes](docs/BUILD.md#static-hosting-and-lazy-packs).
+For a Git submodule, **no build is needed on the hosting side**. Publish the
+tracked `dist/` directory, including `dist/data/`, `dist/licenses/`, and
+`dist/offline-template.txt`, at any subfolder on your website. The offline
+download button assembles a complete standalone HTML on demand without storing
+a second copy of the reference datasets in Git.
+
+See [static hosting and measured transfer sizes](docs/BUILD.md#static-hosting-and-lazy-packs).

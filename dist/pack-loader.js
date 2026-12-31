@@ -2,13 +2,13 @@
 (function(root){
 'use strict';
 const packs=Object.freeze({
- wordnet:{global:'ELIZA_WORDNET',label:'dictionary',path:'data/wordnet.js'},
- wikidata:{global:'ELIZA_WIKIDATA',label:'geography and elements',path:'data/wikidata.js'},
- cmudict:{global:'ELIZA_CMUDICT',label:'pronunciation dictionary',path:'data/cmudict.js'},
- linguistic:{global:'ELIZA_LINGUISTIC',label:'linguistic reference',path:'data/linguistic.js'},
- multilingual:{global:'ELIZA_MULTILINGUAL',label:'multilingual dictionary',path:'data/multilingual.js'}
+ wordnet:{global:'ELIZA_WORDNET',label:'dictionary'},
+ wikidata:{global:'ELIZA_WIKIDATA',label:'geography and elements'},
+ cmudict:{global:'ELIZA_CMUDICT',label:'pronunciation dictionary'},
+ linguistic:{global:'ELIZA_LINGUISTIC',label:'linguistic reference'},
+ multilingual:{global:'ELIZA_MULTILINGUAL',label:'multilingual dictionary'}
 });
-function createLoader(host,doc,timeoutMs=60000){
+function createLoader(host,_doc,timeoutMs=60000){
  const pending=new Map();
  function load(name){
   const pack=packs[name];
@@ -16,18 +16,38 @@ function createLoader(host,doc,timeoutMs=60000){
   if(pending.has(name))return pending.get(name);
   if(host[pack.global])return Promise.resolve(host[pack.global]);
   if(host.ELIZA_EMBEDDED)return Promise.reject(Error('Embedded '+pack.label+' is missing'));
-  let script,timer;
-  const promise=new Promise((resolve,reject)=>{
-   const fail=()=>{clearTimeout(timer);script?.remove();reject(Error('Could not load '+pack.label+'. Please try again.'));};
-   try{
-    script=doc.createElement('script');
-    script.src=pack.path;script.async=true;
-    script.onload=()=>{clearTimeout(timer);if(host[pack.global])resolve(host[pack.global]);else fail();};
-    script.onerror=fail;
-    timer=setTimeout(fail,timeoutMs);
-    doc.head.append(script);
-   }catch(e){fail();}
-  });
+  const controller=new host.AbortController();
+  let timer;
+  const work=async()=>{
+   const entry=host.ElizaPackManifest?.[name];
+   if(!entry?.parts?.length||entry.parts.some(p=>!new RegExp('^data/'+name+'\\.\\d{3}\\.gz\\.bin$').test(p)))
+    throw Error('Invalid local pack manifest');
+   if(!host.DecompressionStream)throw Error('This browser does not support gzip decompression. Use a modern browser.');
+   const pieces=await Promise.all(entry.parts.map(async path=>{
+    const response=await host.fetch(path,{signal:controller.signal,credentials:'same-origin'});
+    if(!response.ok)throw Error('HTTP '+response.status+' for '+path);
+    return response.arrayBuffer();
+   }));
+   const compressed=new host.Blob(pieces);
+   if(compressed.size!==entry.gzipBytes)throw Error('Incomplete compressed data');
+   // HTTPS/localhost additionally verifies the complete compressed stream.
+   // The gzip decoder always verifies its own checksum, including on plain HTTP.
+   if(host.crypto?.subtle&&entry.sha256){
+    const hash=await host.crypto.subtle.digest('SHA-256',await compressed.arrayBuffer());
+    const hex=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
+    if(hex!==entry.sha256)throw Error('Reference pack checksum mismatch');
+   }
+   const stream=compressed.stream().pipeThrough(new host.DecompressionStream('gzip'));
+   const decoded=await new host.Response(stream).arrayBuffer();
+   if(decoded.byteLength!==entry.jsonBytes)throw Error('Incomplete decompressed data');
+   const value=JSON.parse(new host.TextDecoder('utf-8',{fatal:true}).decode(decoded));
+   if(!value||typeof value!=='object'||!value.meta)throw Error('Invalid reference data');
+   return value;
+  };
+  const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Request timed out'));},timeoutMs);});
+  const promise=Promise.race([work(),timeout]).then(value=>{host[pack.global]=value;return value;},
+   error=>{controller.abort();throw Error('Could not load '+pack.label+'. '+error.message+' Please try again.');})
+   .finally(()=>clearTimeout(timer));
   pending.set(name,promise);
   promise.then(()=>pending.delete(name),()=>pending.delete(name));
   return promise;
@@ -39,6 +59,26 @@ function createLoader(host,doc,timeoutMs=60000){
  return {load,ensure};
 }
 const loader=createLoader(root,root.document);
+// Generate a complete standalone download from the prebuilt shell and packs.
+// This deliberately contains only app data, never a conversation or local memory.
+function makeOfflineHTML(template,host=root){
+ const marker='<script id="eliza-embedded-placeholder"><'+'/script>';
+ if(template.split(marker).length!==2)throw Error('Invalid offline template');
+ const tag=value=>'<script>'+value+'<'+'/script>';
+ const embedded=tag('globalThis.ELIZA_EMBEDDED=true;')+Object.values(packs).map(pack=>{
+  if(!host[pack.global])throw Error('Missing embedded '+pack.label);
+  const payload=JSON.stringify(host[pack.global]).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+  return tag('globalThis.'+pack.global+'='+payload+';');
+ }).join('\n');
+ return template.replace(marker,()=>embedded);
+}
+async function downloadOffline(status=()=>{}){
+ await loader.ensure(Object.keys(packs),status);
+ status('Assembling offline edition…');
+ const response=await root.fetch('offline-template.txt',{credentials:'same-origin'});
+ if(!response.ok)throw Error('Could not load offline template (HTTP '+response.status+')');
+ return makeOfflineHTML(await response.text());
+}
 const prefix=/^(?:logic|reason|assume|assert|fact|teach fact)\s*[: ]\s*/i;
 const lexical=/^(?:define|dictionary:?|meaning of|what does|synonyms? (?:for|of)|thesaurus:?|antonyms? (?:for|of)|opposite(?:s)? of|broader terms? (?:for|of)|hypernyms? (?:for|of)|narrower terms? (?:for|of)|hyponyms? (?:for|of)|types of)\s+.+/i;
 const pronunciation=/^(?:pronunciation of|how (?:do|should) (?:you|i) pronounce|pronounce|rhymes? (?:with|for|of)|what rhymes with|how many syllables (?:are there )?in|syllables in) .+/;
@@ -95,6 +135,6 @@ function reply(session,raw,prepared){
   return response;
  }finally{root.ElizaPackGrammarTraceOnly=previous;}
 }
-const api={packs,createLoader,load:loader.load,ensure:loader.ensure,prepare,reply,commandPack};
+const api={packs,createLoader,load:loader.load,ensure:loader.ensure,prepare,reply,commandPack,makeOfflineHTML,downloadOffline};
 root.ElizaPacks=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

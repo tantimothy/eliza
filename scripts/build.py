@@ -13,12 +13,14 @@ if not a.skip_tests and not shutil.which('node'):
     p.error('Node.js is required for tests. Install Node.js 22+ or use --skip-tests.')
 def run(script,*args):
     subprocess.run([sys.executable,str(root/'scripts'/script),*args],cwd=root,check=True)
-if not a.from_packs:
+if a.from_packs:
+    run('build-pack-manifest.py','--restore')
+else:
     run('download-data.py',*(['--offline'] if a.offline else []))
     run('build-data.py')
     run('build-linguistic.py',*([] if a.offline else ['--download']))
     run('build-multilingual.py',*([] if a.offline else ['--download']))
-run('build-pack-manifest.py')
+    run('build-pack-manifest.py')
 run('build-rules.py')
 run('build-versions.py')
 run('build-offline.py')
