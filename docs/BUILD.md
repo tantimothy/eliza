@@ -98,7 +98,7 @@ The connected build downloads reference archives only when missing. The Git repo
 
 - Edit rules/*.json for the shared ELIZA 5 base or rules/dialogue.json for ELIZA 6. See [rule authoring](../rules/README.md).
 - Edit engine/*.js for shared ELIZA 5 algorithms, or engine/dialogue.js for ELIZA 6-specific behavior.
-- Edit dist/index.html for the shared browser UI.
+- Edit dist/index.html for the shared browser UI. The canonical branding assets are dist/logo.png and dist/favicon.ico; build-offline.py embeds both in the offline template and standalone HTML.
 - Do not change versions/sources/ or versions/v4-1/ during normal development: those files preserve historical rule behavior. The lazy-loading change modifies only their data bindings and grammar preflight, not their historical rules.
 
 Then run:
@@ -143,8 +143,8 @@ There is **no ELIZA build command or dataset download**. Publish the parent
 site's ordinary output directory (here `public/`). If the host can serve the
 submodule directly, the copy is not needed. Make sure the host initializes
 submodules and publishes all tracked files in `dist/`, including
-`data/*.gz.bin`, `data/manifest.js`, `licenses/`, and
-`offline-template.txt`. Do not publish the project source or `.data-cache/`.
+`data/*.gz.bin`, `data/manifest.js`, `licenses/`, `logo.png`,
+`favicon.ico`, and `offline-template.txt`. Do not publish the project source or `.data-cache/`.
 
 The binary files contain one gzip stream per logical pack. WordNet's stream is
 split into six ordered pieces (each at most 1,000,000 bytes); the other packs

@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """Generate the self-contained offline HTML and reusable static download shell."""
 from pathlib import Path
-import html, json
+import base64, html, json
 
 root=Path(__file__).resolve().parents[1]/'dist'
 s=(root/'index.html').read_text()
+# Branding must remain self-contained in both generated offline editions.
+for attribute, name, mime in [('href','favicon.ico','image/x-icon'), ('src','logo.png','image/png')]:
+    reference=f'{attribute}="{name}"'
+    assert s.count(reference)==1, name
+    data=base64.b64encode((root/name).read_bytes()).decode('ascii')
+    s=s.replace(reference,f'{attribute}="data:{mime};base64,{data}"')
 packs=['wordnet','wikidata','cmudict','linguistic','multilingual']
 anchor='<script src="pack-loader.js"></script>'
 marker='<script id="eliza-embedded-placeholder"></script>'

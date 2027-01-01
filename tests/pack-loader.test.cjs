@@ -92,6 +92,12 @@ async function say(b,session,text){
  assert.ok(fresh.requests.includes('offline-template.txt'));
  for(const html of [get('eliza-offline.html'),generated]){
   assert.equal((html.match(/<script src=/g)||[]).length,0);
+  for(const [attribute,name,mime] of [['href','favicon.ico','image/x-icon'],['src','logo.png','image/png']]){
+   const embedded=html.match(new RegExp(attribute+'="data:'+mime+';base64,([^"]+)"'));
+   assert.ok(embedded,name+' is embedded');
+   assert.equal(Buffer.from(embedded[1],'base64').compare(fs.readFileSync(path.join(root,name))),0,name+' byte parity');
+   assert.ok(!html.includes(attribute+'="'+name+'"'),name+' must not require a separate file');
+  }
   const offline=vm.createContext({...webAPIs});
   offline.window=offline;offline.fetch=()=>{throw Error('Offline must not fetch');};
   for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)){

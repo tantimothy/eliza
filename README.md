@@ -1,5 +1,7 @@
 # ELIZA 6 — Offline symbolic conversation laboratory
 
+<img src="dist/logo.png" alt="ELIZA project logo" width="128" height="128">
+
 A from-scratch ELIZA-inspired chatbot, expanded with deterministic natural-language grammar, dialogue memory, explicit symbolic logic and offline reference data. No LLM, embeddings, neural networks, inference service or API keys. This is an experiment, not a therapist or authoritative fact-checker.
 
 ## Run locally (no build required)
