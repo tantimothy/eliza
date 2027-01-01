@@ -162,6 +162,20 @@ then assembles the complete offline HTML in the browser. It contains no
 conversation or saved personal memory and makes no additional requests when
 opened locally.
 
+### Deploy directly to GitHub Pages
+
+The [Pages workflow](../.github/workflows/pages.yml) publishes the committed
+`dist/` directory as the website root, without rebuilding ELIZA or downloading
+datasets. In the GitHub repository, open **Settings → Pages**, select **GitHub
+Actions** as the publishing source, and then run **Deploy ELIZA to GitHub Pages**
+from the Actions tab on `main` if the first deployment has not started.
+
+Subsequent changes to `dist/` on `main` deploy automatically. The default
+project URL is `https://tantimothy.github.io/eliza/` (or the configured custom
+domain). The Pages workflow does not modify `dist/`, and it does not publish
+source files outside that directory. The browser still loads compressed
+reference packs on demand and can download the self-contained offline edition.
+
 ### Pack selection
 
 | Pack | Editions | Features |
