@@ -1,8 +1,0 @@
-# Local upstream archives and uncompressed build/test artifacts.
-# Compressed *.gz.bin files and offline-template.txt ARE committed.
-.data-cache/
-dist/data/wordnet.js
-dist/data/cmudict.js
-dist/data/linguistic.js
-dist/data/multilingual.js
-dist/eliza-offline.html
