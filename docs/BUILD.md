@@ -164,17 +164,36 @@ opened locally.
 
 ### Deploy directly to GitHub Pages
 
-The [Pages workflow](../.github/workflows/pages.yml) publishes the committed
-`dist/` directory as the website root, without rebuilding ELIZA or downloading
-datasets. In the GitHub repository, open **Settings → Pages**, select **GitHub
-Actions** as the publishing source, and then run **Deploy ELIZA to GitHub Pages**
-from the Actions tab on `main` if the first deployment has not started.
+The `gh-pages` branch contains only the committed `dist/` distribution at its
+root, plus an empty `.nojekyll` file so Pages serves the static files as-is.
+No custom GitHub Actions workflow, data downloads or ELIZA build is needed.
+In the repository, open **Settings → Pages**, select **Deploy from a branch**,
+choose `gh-pages` and **/(root)**, then save. The default project URL is
+`https://tantimothy.github.io/eliza/` (unless a custom domain is configured).
 
-Subsequent changes to `dist/` on `main` deploy automatically. The default
-project URL is `https://tantimothy.github.io/eliza/` (or the configured custom
-domain). The Pages workflow does not modify `dist/`, and it does not publish
-source files outside that directory. The browser still loads compressed
-reference packs on demand and can download the self-contained offline edition.
+Changes to `main` do not automatically update the published snapshot. After
+committing a new distribution, publish it with the following commands from
+your local clone (requires Git push access). They use a temporary worktree
+rather than modifying your source checkout; the push is not forced.
+
+```sh
+git fetch origin main gh-pages
+publish_dir=$(mktemp -d)
+git worktree add --detach "$publish_dir" origin/gh-pages
+git -C "$publish_dir" read-tree --reset -u origin/main:dist
+touch "$publish_dir/.nojekyll"
+git -C "$publish_dir" add .nojekyll
+if ! git -C "$publish_dir" diff --cached --quiet; then
+    git -C "$publish_dir" commit -m "Publish ELIZA distribution"
+fi
+git -C "$publish_dir" push origin HEAD:gh-pages
+git worktree remove "$publish_dir"
+```
+
+The browser still loads the compressed reference packs on demand, and the
+offline download still assembles the self-contained edition. GitHub's
+built-in Pages deployment runs after a branch update; the static files
+themselves require no build.
 
 ### Pack selection
 
