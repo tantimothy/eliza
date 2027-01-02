@@ -162,6 +162,39 @@ then assembles the complete offline HTML in the browser. It contains no
 conversation or saved personal memory and makes no additional requests when
 opened locally.
 
+### Deploy directly to GitHub Pages
+
+The `gh-pages` branch contains only the committed `dist/` distribution at its
+root, plus an empty `.nojekyll` file so Pages serves the static files as-is.
+No custom GitHub Actions workflow, data downloads or ELIZA build is needed.
+In the repository, open **Settings → Pages**, select **Deploy from a branch**,
+choose `gh-pages` and **/(root)**, then save. The default project URL is
+`https://tantimothy.github.io/eliza/` (unless a custom domain is configured).
+
+Changes to `main` do not automatically update the published snapshot. After
+committing a new distribution, publish it with the following commands from
+your local clone (requires Git push access). They use a temporary worktree
+rather than modifying your source checkout; the push is not forced.
+
+```sh
+git fetch origin main gh-pages
+publish_dir=$(mktemp -d)
+git worktree add --detach "$publish_dir" origin/gh-pages
+git -C "$publish_dir" read-tree --reset -u origin/main:dist
+touch "$publish_dir/.nojekyll"
+git -C "$publish_dir" add .nojekyll
+if ! git -C "$publish_dir" diff --cached --quiet; then
+    git -C "$publish_dir" commit -m "Publish ELIZA distribution"
+fi
+git -C "$publish_dir" push origin HEAD:gh-pages
+git worktree remove "$publish_dir"
+```
+
+The browser still loads the compressed reference packs on demand, and the
+offline download still assembles the self-contained edition. GitHub's
+built-in Pages deployment runs after a branch update; the static files
+themselves require no build.
+
 ### Pack selection
 
 | Pack | Editions | Features |
